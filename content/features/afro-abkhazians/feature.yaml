@@ -1,614 +1,1423 @@
 id: afro-abkhazians
 order: 4
 title:
-  en: "Abkhaz, of course"
-  ru: "«Абхазкой, конечно»"
-dek: {en: "TODO", ru: "TODO"}
-reading: {en: "45–60 minutes · optional music", ru: "45–60 минут · музыка по желанию"}
+  en: Abkhaz, of course
+  ru: «Абхазкой, конечно»
+dek:
+  ru: "В нескольких сёлах на нижнем Кодоре, в Абхазии, полтора века жили чёрные семьи: говорили по-абхазски, растили табак, уходили на войны и выходили замуж за соседей. О них писали этнографы, русские и американские газеты, советские корреспонденты и романисты. Это история одной такой семьи — Абашей — в четырёх поколениях, их родни и соседей, рассказанная так, как её рассказывали они сами."
+  en: "For a century and a half, Black families lived in a handful of villages on the lower Kodor, in Abkhazia: they spoke Abkhaz, grew tobacco, went off to war and married their neighbours. Ethnographers, Russian and American newspapers, Soviet correspondents and novelists wrote about them. This is the story of one such family — the Abashes — across four generations, of their relatives and neighbours, told as they themselves told it."
+reading:
+  ru: 40–50 минут · музыка по желанию
+  en: 40–50 minutes · optional music
 cover: kodor
 ui:
-  art-credit: {en: "Generated illustrations", ru: "Иллюстрации созданы нейросетью"}
+  art-credit:
+    ru: Изображения созданы нейросетью
+    en: AI-generated images
 scenes:
   - id: question
     kind: story
-    name: {en: "question", ru: "question"}
+    name:
+      ru: Вопрос
+      en: The question
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: question-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Комната с открытой балконной дверью, столом и фотоальбомом.
+            en: A room with an open balcony door, a table and a photograph album.
         - file: question-woman.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Пожилая женщина сидит у стола.
+            en: An elderly woman sits at a table.
         - file: question-visitor.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Гостья с блокнотом.
+            en: A visitor with a notebook.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Вопрос
+        en: The question
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Весной 2003 года корреспондентка «Московского комсомольца» Наталья Передельская поднялась на этаж пятиэтажки на улице Эшба в Сухуме. Дом был в следах от пуль: десять лет назад здесь шла война, и с тех пор город жил между базами миротворцев, с перебоями света, воды и почты. Дверь открыла светловолосая невестка, а следом в прихожую вышла хозяйка — пожилая женщина в простом платье, с седыми курчавыми волосами. Гостью усадили и сварили кофе в маленьких чашках."
+        en: "In the spring of 2003, Natalya Peredelskaya, a correspondent for Moskovsky Komsomolets, climbed the stairs of a five-storey block on Eshba Street in Sukhum. The building bore bullet marks: a war had been fought here ten years earlier, and ever since, the city had lived between peacekeeping bases, with interruptions to electricity, water and post. A fair-haired daughter-in-law opened the door, and the woman of the house followed her into the hallway — an elderly woman in a simple dress, with grey curly hair. They sat their guest down and made coffee in little cups."
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Хозяйку звали Нуца Шириновна Абаш, по мужу Бобылева. Больше тридцати лет она проработала акушеркой и гинекологом в сухумском роддоме, и в городе было немало взрослых людей, которых она когда-то первой взяла на руки. Теперь она жила на пенсию в шестьдесят рублей, с детьми, невесткой и внуками, К таким гостям она давно привыкла: журналисты, вспоминала потом её внучка, всю жизнь расспрашивали её об одном и том же."
+        en: "Her name was Nutsa Shirinovna Abash, Bobyleva by marriage. For more than thirty years she had worked as a midwife and gynaecologist at Sukhum's maternity hospital, and there were many adults in the city whom she had once been the first to hold. Now she lived on a pension of sixty roubles, with her children, daughter-in-law and grandchildren. She had long been used to visitors like these: journalists, her granddaughter later recalled, had asked her the same questions all her life."
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Спрашивали они о том, о чём спросила и Передельская: откуда у Нуцы такое лицо. Нуца родилась в абхазском селе Адзюбжа, у реки Кодор, в абхазской семье, и была чёрной — как её отец, дед и прадед. Под конец разговора корреспондентка задала последний вопрос: кем вы себя считаете? Нуца ответила, не задумываясь: «Абхазкой, конечно. Я здесь родилась и выросла. Это — мой дом...»"
+        en: "They asked what Peredelskaya asked: why Nutsa looked the way she did. Nutsa had been born in the Abkhaz village of Adzyubzha, by the Kodor River, into an Abkhaz family, and she was Black — like her father, grandfather and great-grandfather. Towards the end of the conversation, the correspondent asked one last question: what do you consider yourself to be? Nutsa answered without hesitation: “Abkhaz, of course. I was born and grew up here. This is my home...”"
+      - id: text-3
+        role: text
+        draft: false
+        ru: Этот выпуск — о том, как этот дом появился.
+        en: This feature is about how that home came to be.
   - id: kodor
     kind: map
-    name: {en: "kodor", ru: "kodor"}
+    name:
+      ru: Нижний Кодор
+      en: The lower Kodor
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: kodor-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Река среди полей и деревянных домов, море и горы вдали.
+            en: A river among fields and wooden houses, with the sea and mountains beyond.
         - file: kodor-oxcart.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Повозка с волами и возницей.
+            en: An ox cart and its driver.
         - file: kodor-workers.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Трое жителей работают на табачном поле.
+            en: Three villagers work in a tobacco field.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Нижний Кодор
+        en: The lower Kodor
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Кодор спускается с Главного Кавказского хребта узким ущельем, а последние двадцать с лишним километров до Чёрного моря течёт по широкой влажной равнине. Здесь, между Сухумом и Очамчирой, всегда было тепло и сыро: ольха и каштан, виноградная лоза, забравшаяся на деревья, кукуруза, табачные поля, сараи, где сушат табачный лист, и деревянные дома на сваях с длинными верандами, к которым ведут широкие травяные дворы. Снежные вершины видно отовсюду, а до моря — рукой подать."
+        en: "The Kodor descends from the Greater Caucasus range through a narrow gorge, then flows across a broad, damp plain for the last twenty-odd kilometres to the Black Sea. Here, between Sukhum and Ochamchira, it has always been warm and wet: alder and chestnut trees, grapevines climbing into the branches, maize, tobacco fields, sheds where tobacco leaves dry, and wooden houses on stilts with long verandas approached across wide grassy yards. Snowy peaks are visible from everywhere, and the sea is close at hand."
+      - id: text-1
+        role: text
+        draft: false
+        ru: "В этих местах, в нескольких сёлах, жили чёрные абхазы. Это не была одна семья и не было отдельное «чёрное село», как потом любили писать газеты. Корреспондент тифлисской газеты «Кавказ» Евгений Марков, однажды проезжавший Адзюбжу, насчитал там два-три чёрных двора, а его проводники-абхазы рассказали, что такие дворы есть и в других общинах Сухумского округа. Абхазский этнограф Шалва Инал-ипа позже перечислял сёла, где ещё недавно встречались чёрные семьи: Адзюбжа, Кындыг, Тамыш, Тхина, Река, Илор, Ачандара, Аацы. Историк Вианор Пачулия, по словам американского журналиста, объездил одиннадцать сёл."
+        en: "Black Abkhaz families lived in several villages in these parts. They were not a single family, nor was there a separate “Black village”, as newspapers later liked to write. Evgeny Markov, a correspondent for the Tiflis newspaper Kavkaz who once passed through Adzyubzha, counted two or three Black households there, and his Abkhaz guides told him that there were others in other communities of the Sukhum district. The Abkhaz ethnographer Shalva Inal-ipa later listed villages where Black families had still been found not long before: Adzyubzha, Kyndyg, Tamysh, Tkhina, Reka, Ilori, Achandara and Aatsy. According to an American journalist, the historian Vianor Pachulia visited eleven villages."
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Сколько всего было этих людей, никто так и не сосчитал. Марков писал о двух-трёх дворах в одном селе, американское агентство United Press в 1934 году — о пятидесяти человеках, писатель-путешественник Ричард Халлибёртон — о тридцати-сорока, исследовательница Лили Голден — о нескольких сотнях. Отдельной графы в переписи для них не было: в документах они были абхазами. На карте ниже — сёла, которые называли разные авторы, и Сухум, куда потом переехали многие их внуки."
+        en: "No one ever counted how many people there were in all. Markov wrote of two or three households in one village; the American agency United Press, in 1934, of fifty people; the travel writer Richard Halliburton, of thirty or forty; the researcher Lily Golden, of several hundred. There was no separate census category for them: in the records they were Abkhaz. The map below shows the villages named by different writers, and Sukhum, where many of their grandchildren later moved."
+    places:
+      - id: sukhum
+        x: 37.4286
+        y: 36.9375
+        name:
+          ru: Сухум
+          en: Sukhum
+        note:
+          ru: Столица Абхазии. Сюда в 1960-е переехала семья Нуцы Абаш; здесь она тридцать лет работала в роддоме.
+          en: The capital of Abkhazia. Nutsa Abash's family moved here in the 1960s; she worked at the maternity hospital here for thirty years.
+      - id: adzyubzha
+        x: 51.7857
+        y: 62.5
+        name:
+          ru: Адзюбжа
+          en: Adzyubzha
+        note:
+          ru: Село на нижнем Кодоре, в двадцати двух верстах от Сухума. Здесь жили Абаши и Чанба; здесь в 1912 году сделан снимок семейной группы, сюда приезжали Марков, Рихтер, Кикнадзе и Тайнс.
+          en: A village on the lower Kodor, twenty-two versts from Sukhum. The Abashes and the Chanbas lived here; the family group was photographed here in 1912, and Markov, Richter, Kiknadze and Tynes came here.
+      - id: kyndyg
+        x: 60.3175
+        y: 69.4011
+        name:
+          ru: Кындыг
+          en: Kyndyg
+        note:
+          ru: Отсюда, по семейному преданию, была родом Софья, жена Амбера. Инал-ипа называл Кындыг среди сёл, где жили чёрные семьи.
+          en: According to family tradition, Amber's wife Sofia came from here. Inal-ipa named Kyndyg among the villages where Black families lived.
+      - id: tamysh
+        x: 68.9232
+        y: 70.3562
+        name:
+          ru: Тамыш
+          en: Tamysh
+        note:
+          ru: Село у моря, в списке Инал-ипы. В октябре 1992 года его обстреливали вместе с Адзюбжей и Кындыгом.
+          en: A village by the sea, on Inal-ipa's list. In October 1992 it was shelled along with Adzyubzha and Kyndyg.
+      - id: ilor
+        x: 80.3571
+        y: 84.375
+        name:
+          ru: Илор
+          en: Ilori
+        note:
+          ru: Село в списке Инал-ипы, ближе к Очамчире.
+          en: A village on Inal-ipa's list, closer to Ochamchira.
+      - id: tkhina
+        x: 85.8125
+        y: 55.4453
+        name:
+          ru: Тхина
+          en: Tkhina
+        note:
+          ru: Село на реке Моква, где в конце XIX века жила Зана. Инал-ипа называл его и среди сёл, где жили чёрные семьи.
+          en: A village on the Mokva River, where Zana lived in the late nineteenth century. Inal-ipa also named it among the villages where Black families lived.
+      - id: reka
+        x: 91.6795
+        y: 73.7891
+        name:
+          ru: Река
+          en: Reka
+        note:
+          ru: Село в списке Инал-ипы.
+          en: A village on Inal-ipa's list.
+      - id: achandara
+        x: 10.6523
+        y: 8.0127
+        name:
+          ru: Ачандара
+          en: Achandara
+        note:
+          ru: Село в списке Инал-ипы, северо-западнее Сухума.
+          en: A village on Inal-ipa's list, northwest of Sukhum.
+      - id: aatsy
+        x: 11.756
+        y: 16.7969
+        name:
+          ru: Аацы
+          en: Aatsy
+        note:
+          ru: Село в списке Инал-ипы.
+          en: A village on Inal-ipa's list.
+      - id: ochamchira
+        x: 77.3813
+        y: 81.7703
+        name:
+          ru: Очамчира
+          en: Ochamchira
+        note:
+          ru: Городок у моря. Между Кодором и Очамчирой лежат сёла этой истории.
+          en: A small town by the sea. The villages of this story lie between the Kodor and Ochamchira.
   - id: versions
     kind: story
-    name: {en: "versions", ru: "versions"}
+    name:
+      ru: Как об этом рассказывают
+      en: How the story is told
     art:
       generated: true
-      aspect: "2 / 3"
+      aspect: 2 / 3
       layers:
         - file: versions-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Гавань, дворец, корабли и всадники у моря.
+            en: A harbour, a palace, ships and riders by the sea.
         - file: versions-ship.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Парусный корабль в бурном море.
+            en: A sailing ship in a rough sea.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Как об этом рассказывают
+        en: How the story is told
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Откуда на Кодоре чёрные семьи, рассказывали по-разному, и каждый рассказ многое говорит о самом рассказчике.
+        en: There were different accounts of how Black families came to the Kodor, and each says a great deal about the person telling it.
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Самый распространённый ответ звучал так: их предков привезли из Османской империи. Стамбул долго был большим невольничьим рынком, через который проходили и африканцы, и черкесы, а абхазские и мегрельские князья покупали там слуг. Так считал Евгений Марков в 1913 году — и честно оговаривал, что это его мнение. Так считали и сами Абаши: Нуца в 2003 году говорила, что деда купили в Турции. Но на вопрос, откуда его привезли в Турцию, отвечала: «Честно скажу — не знаю»."
+        en: "The most common answer was that their ancestors had been brought from the Ottoman Empire. Istanbul had long been a great slave market through which Africans and Circassians alike passed, and Abkhaz and Mingrelian princes bought servants there. This was what Evgeny Markov believed in 1913 — though he honestly qualified it as his opinion. The Abashes themselves believed it too: in 2003, Nutsa said that her grandfather had been bought in Turkey. But asked where he had been brought to Turkey from, she replied: “To be honest, I don't know.”"
+      - id: text-2
+        role: text
+        draft: false
+        ru: Отец Нуцы, Ширин, рассказывал журналисту в 1958 году другую историю, которую слышал от старших. В прошлом веке купец купил в Стамбуле невольников, и их подарили русскому царю. В Петербурге они болели и умирали от холода, и царица раздала выживших — среди них прадеда Ширина — вельможе, у которого было тёплое имение у Чёрного моря. Раздала, сказал Ширин, «как дарят котят». Имени царя он не называл; позже журналисты сами добавили в эту историю Петра Первого и [[gannibal|Ганнибала]], хотя Ширин ни того, ни другого не упоминал.
+        en: Nutsa's father, Shirin, told a journalist in 1958 a different story, one he had heard from his elders. In the previous century, a merchant had bought enslaved people in Istanbul, and they had been given to the Russian tsar. In Petersburg they fell ill and died of the cold, and the tsarina gave the survivors — Shirin's great-grandfather among them — to a nobleman with a warm estate by the Black Sea. Gave them away, Shirin said, “as people give away kittens”. He did not name the tsar; journalists later added Peter the Great and [[gannibal|Gannibal]] to the story themselves, although Shirin had mentioned neither.
+      - id: text-3
+        role: text
+        draft: false
+        ru: "Халлибёртону в 1930-е рассказали легенду о корабле с невольниками, который буря унесла от Босфора на восток и разбила у абхазского берега около 1700 года. Чернокожему коммунисту Отто Холлу, приезжавшему в 1925 году, какой-то старик говорил о суданских наёмниках, бежавших из османской армии. Поэт Владимир Анкваб пересказывал американскому гостю сказание о нартах: сто братьев-богатырей полтора года шли на юг, нашли по дыму чёрных людей, гостили у них месяц, и часть спутников вернулась вместе с ними. А учёные вспоминали Геродота, который писал, что колхи, древние жители этих берегов, темнокожи и курчавы и похожи на египтян, — и тут же сам предупреждал, что внешность доказывает мало. В последние годы в газетах появилась ещё одна версия — эфиопская: будто в 1840 году два десятка эфиопов привезли сажать чай."
+        en: "In the 1930s, Halliburton was told a legend about a slave ship driven east from the Bosphorus by a storm and wrecked on the Abkhaz coast around 1700. An old man told the Black communist Otto Hall, who visited in 1925, about Sudanese mercenaries who had fled the Ottoman army. The poet Vladimir Ankvab retold an American visitor a Nart tale: a hundred heroic brothers travelled south for a year and a half, followed smoke to find Black people, stayed with them for a month, and some of their companions returned with them. Scholars recalled Herodotus, who wrote that the Colchians, the ancient inhabitants of these shores, were dark-skinned and curly-haired and resembled Egyptians — and immediately warned that appearance proved little. In recent years, newspapers have offered another version, an Ethiopian one: that twenty or so Ethiopians were brought over in 1840 to plant tea."
+      - id: text-4
+        role: text
+        draft: false
+        ru: "Документа, который подтвердил бы хоть одну из этих историй, нет: ни купчей, ни корабельной описи, ни списка подаренных. Есть семьи, которые жили здесь, и то, что они помнили."
+        en: "There is no document to confirm any of these stories: no bill of sale, no ship's inventory, no list of those given away. There are the families who lived here, and what they remembered."
+      - id: text-5
+        role: text
+        draft: false
+        ru: "Но и сами эти рассказы — тоже история. В каждом из них есть море, чужой берег и кто-то, кто распорядился чужой судьбой: купец, царица, князь, буря. И в каждом есть продолжение, о котором рассказчики говорили увереннее всего: соседи, которые приняли, дом, который построили вместе, и земля, которая стала своей."
+        en: "Yet these stories themselves are history too. In each there is the sea, a foreign shore, and someone who decided another person's fate: a merchant, a tsarina, a prince, a storm. And each has a sequel about which the storytellers spoke with the greatest certainty: neighbours who welcomed them, a house built together, and land that became their own."
   - id: amber
     kind: story
-    name: {en: "amber", ru: "amber"}
+    name:
+      ru: Мальчик Амбер
+      en: A boy called Amber
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: amber-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Берег с лодкой и деревянным домом на холме.
+            en: A shore with a boat and a wooden house on a hill.
         - file: amber-arrival.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Женщина держит мальчика за руку, впереди идёт мужчина.
+            en: A woman holds a boy's hand as a man leads the way.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Мальчик Амбер
+        en: A boy called Amber
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Абхазия в 1840-х годах была княжеством под покровительством России: правили ею владетельные князья Шервашидзе, а побережье ещё недавно было одним из рынков черноморской работорговли, которую русские военные корабли пытались перехватывать, но так и не смогли остановить. Невольников везли в обе стороны: с Кавказа в Стамбул — и из Стамбула на Кавказ, к князьям и дворянам, которым нужны были слуги."
+        en: "In the 1840s, Abkhazia was a principality under Russian protection, ruled by the sovereign princes of the Shervashidze family. Until recently, its coast had been one of the markets of the Black Sea slave trade, which Russian warships tried to intercept but never managed to stop. Enslaved people were carried in both directions: from the Caucasus to Istanbul, and from Istanbul to the Caucasus, to princes and noblemen who needed servants."
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Семейная память Абашей начинается с мальчика по имени Амбер. По рассказу, который записал в рукописи муж Нуцы и который потом пересказал сухумский журналист Виталий Шария, в 1840-х годах на абхазский берег привезли восьмилетнего Амбера вместе с женщиной по имени Халима — по-видимому, его матерью. Их купил князь Абашидзе, и от его фамилии мальчик получил свою, которую потом сократили до «Абаш». Внучка Нуцы, Диана, в 2017 году пересказывала то же самое почти слово в слово: Амберу было восемь лет."
+        en: "The Abash family's memory begins with a boy called Amber. According to an account recorded in a manuscript by Nutsa's husband and later retold by the Sukhum journalist Vitaly Sharia, eight-year-old Amber was brought to the Abkhaz shore in the 1840s with a woman called Khalima — apparently his mother. Prince Abashidze bought them, and the boy took his surname, later shortened to “Abash”. In 2017, Nutsa's granddaughter Diana told almost exactly the same story: Amber had been eight years old."
+      - id: text-2
+        role: text
+        draft: false
+        ru: В семье помнили и то, как их приняли. Соседи, рассказывали внуки американскому журналисту в 1973 году, помогли молодой паре поставить дом, принесли одежду и еду. «Моего прадеда глубоко уважали соседи», — говорила Диана, имея в виду уже Ширина, но то же говорили обо всех Абашах.
+        en: The family also remembered how they had been received. Neighbours, the grandchildren told an American journalist in 1973, helped the young couple build a house and brought clothes and food. “My great-grandfather was deeply respected by his neighbours,” Diana said, meaning Shirin, but the same was said of all the Abashes.
+      - id: text-3
+        role: text
+        draft: false
+        ru: "Амбер вырос, стал абхазским крестьянином, женился на абхазке Софье из соседнего села Кындыг — в разных пересказах её девичья фамилия звучит то как Мазалия, то как Хазалия — и, по семейному преданию, они вырастили двенадцать детей. Умер Амбер, как говорят, в 1909 году, после болезни. В книге Пачулии, вышедшей в 1964 году, сохранилось и другое воспоминание — старика Андрея Чочуа, который помнил 1880-е: женщину по имени Халлыла и её сыновей Амбера, Ква-Ква и Черина, которые все женились на абхазках. Те же это люди или нет, теперь не скажет никто."
+        en: "Amber grew up, became an Abkhaz peasant and married an Abkhaz woman, Sofia, from the neighbouring village of Kyndyg — in different accounts her maiden name appears as either Mazalia or Khazalia — and, according to family tradition, they raised twelve children. Amber is said to have died in 1909, after an illness. Pachulia's book, published in 1964, preserves another recollection, that of an old man, Andrey Chochua, who remembered the 1880s: a woman called Khallyla and her sons Amber, Kva-Kva and Cherin, who all married Abkhaz women. Whether these were the same people, no one can now say."
   - id: sofia
     kind: story
-    name: {en: "sofia", ru: "sofia"}
+    name:
+      ru: Софья
+      en: Sofia
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: sofia-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Двор у дома с папоротниковой крышей, сушатся травы.
+            en: A yard beside a fern-roofed house, with herbs drying.
         - file: sofia-healer.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Пожилая женщина готовит травы в миске.
+            en: An elderly woman prepares herbs in a bowl.
         - file: sofia-visitors.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Женщина привела ребёнка с перевязанной рукой.
+            en: A woman brings a child with a bandaged arm.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Софья
+        en: Sofia
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Софья пережила мужа больше чем на сорок лет и стала в семье легендой. Ширин в 1958 году говорил, что его мать умерла в 1951-м в возрасте ста пятнадцати лет; внуки называли американскому журналисту другой год и другое число — 1952-й и сто двенадцать. Точно её возраст никто не знает, но в одном все сходятся: она прожила очень долго и успела увидеть, как её внучка Нуца выучилась на медика и пришла работать в сельскую больницу."
+        en: "Sofia outlived her husband by more than forty years and became a family legend. In 1958, Shirin said that his mother had died in 1951 at the age of a hundred and fifteen; the grandchildren gave the American journalist a different year and a different age — 1952 and a hundred and twelve. No one knows her exact age, but everyone agreed on one thing: she lived a very long life and saw her granddaughter Nutsa train in medicine and begin work at the village hospital."
+      - id: text-1
+        role: text
+        draft: false
+        ru: Софью помнили как знахарку. Нуца рассказывала корреспондентке «МК», что бабушка лечила сибирскую язву и переломы и что однажды вправила руку какому-то писарю. Лечила она по-деревенски, травами и тем, что было под рукой, — в семейных рассказах фигурируют даже дождевые черви. Кто знает, помогало ли это, но к Софье шли со всей округи.
+        en: Sofia was remembered as a healer. Nutsa told the Moskovsky Komsomolets correspondent that her grandmother had treated anthrax and fractures, and had once set a clerk's arm. She treated people as people did in the villages, with herbs and whatever came to hand — even earthworms appear in the family stories. Who knows whether it helped, but people came to Sofia from all around.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Дом, в котором она растила детей, Ширин потом описывал так: двенадцать человек под крышей из папоротника, кукуруза и фасоль, которых едва хватало до нового урожая. Из восьми детей, о которых он говорил, выжили четверо. Оспа унесла двух его братьев, сестру и младшего, Хрушита, — мальчика, который играл на скрипке и пел так, что его слушало всё село."
+        en: "Shirin later described the house in which she had raised her children: twelve people beneath a roof of ferns, maize and beans that barely lasted until the next harvest. Of the eight children he spoke of, four survived. Smallpox took two of his brothers, a sister and the youngest, Khrushit — a boy who played the violin and sang so that the whole village listened."
   - id: photo1912
     kind: photo
-    name: {en: "photo1912", ru: "photo1912"}
+    name:
+      ru: 1912. Снимок
+      en: 1912. A photograph
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: photo1912-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Двор перед деревянным домом в Адзюбже.
+            en: A yard in front of a wooden house in Adzyubzha.
         - file: photo1912-family.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчины, женщины и дети стоят для семейного снимка.
+            en: Men, women and children pose for a family photograph.
         - file: photo1912-photographer.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Фотограф за большим фотоаппаратом на штативе.
+            en: A photographer behind a large camera on a tripod.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: 1912. Снимок
+        en: 1912. A photograph
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "В 1912 году в Адзюбжу приехал этнограф Александр Сержпутовский из Русского музея в Петербурге. Он снимал на стеклянные пластинки быт кавказских сёл, и один из его снимков сохранился в Российском этнографическом музее под номером 3338-7. На нём — семейная группа у деревянного дома: мужчины, женщины, дети, в абхазской одежде, а позади, за их спинами, стоит ещё один человек, светлолицый. По музейной описи, это сам Сержпутовский: он встал в кадр, чтобы было видно, как отличается цвет кожи."
+        en: "In 1912, the ethnographer Alexander Serzhputovsky of the Russian Museum in Petersburg came to Adzyubzha. He photographed daily life in Caucasian villages on glass plates, and one of his pictures survives in the Russian Museum of Ethnography under the number 3338-7. It shows a family group outside a wooden house: men, women and children in Abkhaz clothing, with another person standing behind them, a light-skinned man. According to the museum inventory, this is Serzhputovsky himself: he stepped into the frame so that the difference in skin colour would be visible."
+      - id: text-1
+        role: text
+        draft: false
+        ru: Через два года снимок напечатали в книге Ковалевского «Кавказ», с короткой подписью. Как звали людей на фотографии, никто не записал. Возможно, это Абаши, возможно — соседи, у которых, по словам Маркова, были такие же дворы. Фотография маленькая и не очень резкая, но это одно из немногих свидетельств той поры, где видно сразу и место, и людей.
+        en: Two years later the photograph was printed in Kovalevsky's book Kavkaz, with a short caption. No one recorded the names of the people in it. They may be the Abashes, or they may be neighbours whose households, Markov said, were much the same. The photograph is small and not very sharp, but it is one of the few records of that time in which both the place and the people can be seen.
+      - id: text-2
+        role: text
+        draft: false
+        ru: Люди на нём стоят прямо и смотрят в объектив спокойно. Через двадцать лет к их детям поедут уже не этнографы, а иностранные корреспонденты.
+        en: The people in it stand upright and look calmly into the lens. Twenty years later, it will be foreign correspondents who visit their children, rather than ethnographers.
   - id: markov
     kind: story
-    name: {en: "markov", ru: "markov"}
+    name:
+      ru: 1913. Письмо в газету
+      en: 1913. A letter to the newspaper
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: markov-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Сельская дорога вдоль плетня.
+            en: A village lane beside a wattle fence.
         - file: markov-rider.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Всадник в городском пальто и шляпе.
+            en: A rider in a city coat and hat.
         - file: markov-villagers.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчина, женщина и двое детей у ворот.
+            en: A man, a woman and two children at a gate.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: 1913. Письмо в газету
+        en: 1913. A letter to the newspaper
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: 4 апреля 1913 года тифлисская газета «Кавказ» напечатала письмо Евгения Маркова — отклик на заметку о чёрных жителях Батумской области. Марков писал, что уже видел таких людей, только не под Батумом, а на Кодоре, в двадцати двух верстах от Сухума, в селе Адзюбжа.
+        en: On 4 April 1913, the Tiflis newspaper Kavkaz published a letter from Evgeny Markov in response to an item about Black inhabitants of the Batum region. Markov wrote that he had already seen such people, only not near Batum but on the Kodor, twenty-two versts from Sukhum, in the village of Adzyubzha.
+      - id: text-1
+        role: text
+        draft: false
+        ru: Он вспоминал пышную зелень, деревянные дома под камышовыми крышами, курчавых ребятишек, игравших у дороги, и чернокожую женщину с узлом — белая одежда на тёмной коже на ярком солнце запомнилась ему особенно. Дворов было два или три. По его словам, эти люди говорили только по-абхазски, держались той же веры, что и соседи, а некоторые были православными; браки с абхазами, писал он, случались редко.
+        en: He recalled lush greenery, wooden houses with reed roofs, curly-haired children playing by the road, and a Black woman carrying a bundle — white clothing against dark skin in bright sunshine had stayed particularly clearly in his memory. There were two or three households. He said that these people spoke only Abkhaz and followed the same faith as their neighbours, while some were Orthodox Christians; marriages with Abkhaz people, he wrote, were rare.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Через сорок лет внуки тех детей, которых видел Марков, будут рассказывать как раз о смешанных браках: абхазка Лия Кация выйдет за Ширина Абаша, русский Семён Бобылев — за его дочь. Но это ещё впереди. В 1913 году чёрные дворы Адзюбжи жили так же, как остальные: растили кукурузу, сушили табак, ходили на свадьбы и похороны к соседям."
+        en: "Forty years later, the grandchildren of the children Markov had seen would be talking about precisely such mixed marriages: the Abkhaz woman Liya Katsia would marry Shirin Abash, and the Russian Semyon Bobylev would marry his daughter. But that still lay ahead. In 1913, the Black households of Adzyubzha lived like all the others: growing maize, drying tobacco, going to their neighbours' weddings and funerals."
   - id: dniester
     kind: story
-    name: {en: "dniester", ru: "dniester"}
+    name:
+      ru: Шаабан на Днестре
+      en: Shaaban on the Dniester
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: dniester-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Разлившаяся река, крутые берега и дым вдали.
+            en: A flooded river, steep banks and smoke in the distance.
         - file: dniester-riders.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Кавалеристы переправляются через реку с лошадьми.
+            en: Cavalrymen cross a river with their horses.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Шаабан на Днестре
+        en: Shaaban on the Dniester
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Сын Амбера Шаабан (в разных документах — Шабан или Саабан) родился около 1890 года. Когда началась Первая мировая война, он ушёл добровольцем в Абхазскую сотню — конную часть, которую набрали из горцев и включили в Кавказскую туземную конную дивизию, которую называли Дикой. В наградном списке сотни, который опубликовал абхазский историк Леонид Цвижба, значится «Абаш Шабан Амбериевич», из Адзюбжи.
+        en: Amber's son Shaaban — Shaban or Saaban in different documents — was born around 1890. When the First World War began, he volunteered for the Abkhaz Sotnia, a mounted unit recruited among the highlanders and incorporated into the Caucasian Native Cavalry Division, known as the Wild Division. The unit's list of awards, published by the Abkhaz historian Leonid Tsvizhba, includes “Abash Shaban Amberievich” of Adzyubzha.
+      - id: text-1
+        role: text
+        draft: false
+        ru: Весной 1915 года сотня стояла на Днестре. По этому списку, 12 апреля Шаабана представили к повышению, а в ночь на 27–28 апреля он вызвался вместе с Нахарбеем Гаркией переправиться через разлившуюся реку под огнём. Лодку потопили огнём с того берега. 17 июля 1915 года Шаабан Абаш получил Георгиевский крест четвёртой степени за номером 273529.
+        en: In the spring of 1915, the sotnia was stationed on the Dniester. According to this list, Shaaban was recommended for promotion on 12 April, and on the night of 27–28 April he volunteered to cross the flooded river under fire with Nakharbey Garkia. Fire from the opposite bank sank their boat. On 17 July 1915, Shaaban Abash received the Cross of St George, fourth class, number 273529.
   - id: shaaban
     kind: story
-    name: {en: "shaaban", ru: "shaaban"}
+    name:
+      ru: Шаабан после революции
+      en: Shaaban after the revolution
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: shaaban-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Холм над долиной Кодора вечером.
+            en: A hill above the Kodor valley in the evening.
         - file: shaaban-elder.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчина в папахе указывает на долину.
+            en: A man in a papakha points towards the valley.
         - file: shaaban-girl.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Девочка слушает старшего.
+            en: A girl listens to an older man.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Шаабан после революции
+        en: Shaaban after the revolution
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "С войны Шаабан, как рассказывали потом племянники, вернулся с новыми мыслями: в окопах он наслушался русских солдат-революционеров. В Гражданскую он служил в Красном абхазском кавалерийском полку, и семья десятилетиями хранила грамоту, подписанную Серго Орджоникидзе. В 1931 году его, по словам внучки Дианы, выбрали в Центральный исполнительный комитет Абхазии — высший орган власти республики. Американская газета в 1934 году между делом упоминала, что среди членов абхазского ЦИК есть чернокожий по фамилии «Абаш Абашидзе»."
+        en: "Shaaban came back from the war with new ideas, his nephews and nieces later said: in the trenches he had listened to Russian revolutionary soldiers. During the Civil War he served in the Red Abkhaz Cavalry Regiment, and for decades the family kept a certificate signed by Sergo Ordzhonikidze. In 1931, according to his granddaughter Diana, he was elected to the Central Executive Committee of Abkhazia, the republic's highest governing body. In 1934, an American newspaper mentioned in passing that the Abkhaz Central Executive Committee included a Black man named “Abash Abashidze”."
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Женился Шаабан на Лили Киут; у них были сын Валерий и дочь Лидия. Племяннице Нуце дядя однажды сказал слова, которые она потом пересказывала родным: через пятьдесят лет ты нашу землю не узнаешь. Умер он, по семейной рукописи, в 1943 году. Говорят, в его честь у Кодора поставили мемориальную доску, но где она теперь, неизвестно."
+        en: "Shaaban married Lili Kiut; they had a son, Valery, and a daughter, Lidia. Once he said something to his niece Nutsa that she later repeated to her family: in fifty years, you will not recognise our land. According to the family manuscript, he died in 1943. A memorial plaque is said to have been put up in his honour by the Kodor, but where it is now is unknown."
+      - id: text-2
+        role: text
+        draft: false
+        ru: Историк Баграт Джанашия рассказывал американскому гостю, как уважали Шаабана в округе. А Нуца и её двоюродный брат Шамиль и через тридцать лет говорили о дяде с гордостью.
+        en: The historian Bagrat Dzhanashia told an American visitor how much Shaaban had been respected in the district. And thirty years later, Nutsa and her cousin Shamil still spoke of their uncle with pride.
   - id: guests
     kind: story
-    name: {en: "guests", ru: "guests"}
+    name:
+      ru: Гости
+      en: Visitors
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: guests-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Ворота сельского двора.
+            en: The gate of a village yard.
         - file: guests-visitors.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчина в костюме и женщина с фотоаппаратом.
+            en: A man in a suit and a woman with a camera.
         - file: guests-children.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Дети выглядывают из-за ворот.
+            en: Children peep out from behind a gate.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Гости
+        en: Visitors
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: К тому времени Абхазия сильно изменилась. После Кавказской войны и восстаний 1866 и 1877 годов десятки тысяч абхазов были выселены или сами ушли в Османскую империю — это переселение называют махаджирством. Особенно опустели как раз сёла между Кодором и Очамчирой. Абхазы уходили в Турцию — а потомки тех, кого когда-то привезли из Турции, оставались на Кодоре абхазами.
+        en: By then, Abkhazia had changed greatly. After the Caucasian War and the uprisings of 1866 and 1877, tens of thousands of Abkhaz people were expelled or left of their own accord for the Ottoman Empire — a migration known as the muhajirstvo. The villages between the Kodor and Ochamchira were particularly emptied. Abkhaz people left for Turkey, while the descendants of those once brought from Turkey remained on the Kodor as Abkhaz people.
+      - id: text-1
+        role: text
+        draft: false
+        ru: В 1920-е годы о чёрных абхазах узнал весь мир. Корреспондент «Известий» Рихтер побывал на Кодоре и написал, что эти семьи говорят только по-абхазски, держат обычаи соседей, прекрасно ездят верхом, участвуют в скачках, любят музыку и много работают. Он же записал историю о принце Ольденбургском, который строил в Гагре курорт и не раз звал чёрных абхазов к себе — обещал хорошее жалованье, богатую одежду и еду с княжеского стола, если они станут служить при дворце для красоты. Они отказались.
+        en: In the 1920s, the whole world heard about the Black Abkhaz community. Richter, a correspondent for Izvestia, visited the Kodor and wrote that these families spoke only Abkhaz, observed their neighbours' customs, rode superbly, took part in horse races, loved music and worked hard. He also recorded a story about the Prince of Oldenburg, who was building a resort in Gagra and repeatedly invited Black Abkhaz people to join him — promising good wages, fine clothes and food from the princely table if they would serve as ornaments to his court. They refused.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "В 1925 году об этом прочитали в Нью-Йорке: американский журналист Альберт Пэрри пересказал статью Рихтера в журнале Opportunity, который издавала в Нью-Йорке Национальная городская лига. В том же году на Кодор отправился Отто Холл, чернокожий американский коммунист, учившийся в Москве; он рассказывал потом, что провёл там несколько недель. В 1930-е о «неграх Кавказа» писали United Press, Baltimore Sun и чернокожая газета Pittsburgh Courier, а Ричард Халлибёртон, автор книг о путешествиях, встретил на абхазской дороге чернокожих мужчину и женщину в поношенной европейской одежде. Он поздоровался по-английски — его не поняли."
+        en: "New Yorkers read about this in 1925: the American journalist Albert Parry retold Richter's article in Opportunity, the magazine published in New York by the National Urban League. That same year, Otto Hall, a Black American communist studying in Moscow, set out for the Kodor; he later said he had spent several weeks there. In the 1930s, United Press, the Baltimore Sun and the Black newspaper Pittsburgh Courier wrote about the “Negroes of the Caucasus”, while Richard Halliburton, the travel writer, met a Black man and woman in worn European clothes on an Abkhaz road. He greeted them in English; they did not understand him."
+      - id: text-3
+        role: text
+        draft: false
+        ru: "Советской власти эта история пришлась кстати: чёрные колхозники Абхазии были живым доказательством интернационализма, и гостей к ним возили охотно. Но самих хозяев об этом обычно не спрашивали."
+        en: "The story suited the Soviet authorities: Abkhazia's Black collective farmers were living proof of internationalism, and visitors were readily taken to see them. The hosts themselves, however, were seldom asked."
+      - id: text-4
+        role: text
+        draft: false
+        ru: Эту двусмысленность лучше всех описал Фазиль Искандер. В романе «Сандро из Чегема» есть вставная новелла о чернокожем бригадире-табаководе из абхазского села. Начальство ждёт в гости знаменитого американского певца Роя Ройсона и заранее дарит бригадиру «Волгу»; певец так и не приезжает, а председатель колхоза, который сам ездит на «Победе», пытается машину отобрать. Потом к бригадиру привозят африканского принца, требуют посадить за стол женщин, а хозяин, к ужасу переводчика, твердит гостю, что он абхаз. Это вымысел, и выдавать его за историю Абашей нельзя. Но Искандер, выросший в Абхазии, знал, о чём пишет.
+        en: Fazil Iskander described this ambiguity better than anyone. His novel Sandro of Chegem contains an embedded story about a Black tobacco brigade leader from an Abkhaz village. The authorities expect a visit from the famous American singer Roy Royson and give the brigade leader a Volga in advance; the singer never comes, and the collective farm chairman, who drives a Pobeda himself, tries to take the car away. Later, an African prince is brought to visit the brigade leader, and the hosts are ordered to seat women at the table, while the host, to the interpreter's horror, keeps telling his guest that he is Abkhaz. This is fiction, and it must not be passed off as the history of the Abashes. But Iskander, who grew up in Abkhazia, knew what he was writing about.
   - id: tobacco
     kind: story
-    name: {en: "tobacco", ru: "tobacco"}
+    name:
+      ru: Ширин и табак
+      en: Shirin and tobacco
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: tobacco-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Поле и сарай с развешанными табачными листьями.
+            en: A field and a shed hung with tobacco leaves.
         - file: tobacco-shirin.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Пожилой мужчина несёт связку листьев.
+            en: An elderly man carries a bundle of leaves.
         - file: tobacco-stringers.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Две женщины нанизывают листья на нити.
+            en: Two women thread leaves onto strings.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Ширин и табак
+        en: Shirin and tobacco
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Средний сын Амбера, Ширин, начинал пастухом, а потом всю жизнь растил табак. Когда в 1930-е в Адзюбже создавали колхоз, он был среди организаторов и много лет работал заместителем председателя; некоторые потом называли его даже первым председателем.
+        en: Amber's middle son, Shirin, began as a shepherd and then spent his life growing tobacco. When a collective farm was established in Adzyubzha in the 1930s, he was among its organisers and worked as deputy chairman for many years; some later even called him its first chairman.
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Летом 1958 года к нему приехал корреспондент тбилисской газеты «Заря Востока» А. Кикнадзе. Он застал Ширина в саду, среди молодых яблонь и хурмы: невысокий, плотный, прямой старик с садовым ножом в руке. Над крышей дома поднимались банановые листья, двор затеняли каштаны. Ширин снял кепку, поздоровался по-абхазски и пригласил гостей на тенистый балкон. Ему шёл семьдесят шестой год, а он только что выпросил у колхоза участок и вызвал молодёжь соревноваться, кто соберёт больше."
+        en: "In the summer of 1958, A. Kiknadze, a correspondent for the Tbilisi newspaper Zarya Vostoka, came to see him. He found Shirin in the garden among young apple and persimmon trees: a short, stocky, upright old man with a pruning knife in his hand. Banana leaves rose above the roof of the house, and chestnut trees shaded the yard. Shirin took off his cap, greeted his visitors in Abkhaz and invited them onto the shady balcony. He was in his seventy-sixth year, yet had just persuaded the collective farm to give him a plot and challenged the young people to see who could harvest more."
+      - id: text-2
+        role: text
+        draft: false
+        ru: "О себе Ширин говорил скромно, и тогда в разговор вмешался его друг Самсон Кация, Герой Социалистического Труда, и напомнил, кто вообще организовывал этот колхоз. Статью потом назвали так, как тогда было принято: «Счастье старого негра»."
+        en: 'Shirin spoke modestly about himself, until his friend Samson Katsia, a Hero of Socialist Labour, joined the conversation and reminded everyone who had organised this collective farm in the first place. The article was later given a title typical of its time: "The Happiness of an Old Negro".'
   - id: music
     kind: story
-    name: {en: "music", ru: "music"}
+    name:
+      ru: Братья и сёстры
+      en: Brothers and sisters
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: music-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Открытый очаг внутри деревянного дома.
+            en: An open hearth inside a wooden house.
         - file: music-player.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Мальчик играет на двухструнном инструменте.
+            en: A boy plays a two-stringed instrument.
         - file: music-listeners.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Женщина и дети сидят и слушают.
+            en: A woman and children sit listening.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Братья и сёстры
+        en: Brothers and sisters
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Говорить о детстве Ширин начал с самого простого: «И все эти годы живу я на абхазской земле». Потом вспомнил, каково было до революции. Простые соседи, крестьяне и батраки, делились с ними едой, и дети играли вместе. «А нас чиновники и за людей не считали», — сказал он."
+        en: "Shirin began talking about his childhood with the simplest of statements: “And all these years I have lived on Abkhaz soil.” Then he remembered what it had been like before the revolution. Ordinary neighbours, peasants and farm labourers, shared food with them, and the children played together. “But the officials didn't even consider us human,” he said."
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Из восьми братьев и сестёр, о которых он рассказывал, к 1958 году в живых оставались четверо: сам Ширин, брат Саабан, электрик, и сёстры Ксения и Кампыч — обе, по его словам, бывшие ударницы колхоза. Младшего брата, Хрушита, он вспоминал отдельно: мальчик пел и играл на скрипке, и его музыку помнили в селе, хотя самого его давно унесла оспа."
+        en: "Of the eight brothers and sisters he spoke of, four were still alive in 1958: Shirin himself, his brother Saaban, an electrician, and his sisters Ksenia and Kampych — both, he said, former exemplary workers on the collective farm. He remembered his youngest brother, Khrushit, separately: the boy sang and played the violin, and the village remembered his music, although smallpox had taken him long before."
+      - id: text-2
+        role: text
+        draft: false
+        ru: Сестра Кампыч (в других записях — Компич) вышла замуж в соседний род Чанба. Её сын Шамиль ещё появится в этой истории — за рулём автобуса.
+        en: His sister Kampych — Kompich in other records — married into the neighbouring Chanba clan. Her son Shamil will appear later in this story, at the wheel of a bus.
   - id: feast
     kind: music
-    name: {en: "feast", ru: "feast"}
+    name:
+      ru: Песня края
+      en: The region's song
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: feast-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Длинный стол с блюдами и кувшинами под виноградом.
+            en: A long table with dishes and jugs beneath grapevines.
         - file: feast-table-guests.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Женщины и мужчины сидят за столом.
+            en: Women and men sit at the table.
         - file: feast-singers.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчины поют стоя, один держит рог.
+            en: Men sing standing up, one holding a drinking horn.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Песня края
+        en: The region's song
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Записей голосов Абашей не сохранилось. Но они пели те же песни, что и соседи, — те, что звучали на абхазских свадьбах, поминках и застольях. Корреспондент United Press в 1934 году писал, что чёрные абхазы носят местную одежду, поют местные песни и танцуют местные танцы, а Шамиль Чанба и в 1990-е надевал на праздник черкеску.
+        en: No recordings of the Abashes' voices survive. But they sang the same songs as their neighbours — the songs heard at Abkhaz weddings, wakes and feasts. In 1934, a United Press correspondent wrote that Black Abkhaz people wore local clothes, sang local songs and danced local dances, and Shamil Chanba still wore a cherkeska for celebrations in the 1990s.
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Абхазское застолье — это длинный стол во дворе, под виноградом: абыста, густая кукурузная каша, сыр, мясо, зелень, ореховые соусы, аджика, вино в рогах. Тамада поднимает тосты, а мужчины встают и поют многоголосием, когда один голос ведёт, а остальные держат низкий тянущийся тон. Ниже — несколько записей с пластинки фирмы «Мелодия» с абхазским фольклором: свадебная, застольная и песня об Озбаке, которую исполняет семья Ферзба из села Кутол."
+        en: "An Abkhaz feast means a long table in the yard beneath the grapevines: abysta, a thick maize porridge, cheese, meat, herbs, walnut sauces, adjika, wine in drinking horns. The toastmaster raises toasts, and the men stand and sing in several parts, one voice leading while the others sustain a low note. Below are several recordings from a Melodiya record of Abkhaz traditional music: wedding music, a table song and the song of Ozbak, performed by the Ferzba family from the village of Kutol."
   - id: tbilisi
     kind: story
-    name: {en: "tbilisi", ru: "tbilisi"}
+    name:
+      ru: Нуца учится
+      en: Nutsa studies
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: tbilisi-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Улица Тбилиси, дома с балконами и река.
+            en: A Tbilisi street, houses with balconies and a river.
         - file: tbilisi-student.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Молодая женщина в белом халате с книгами.
+            en: A young woman in a white coat carrying books.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Нуца учится
+        en: Nutsa studies
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "У Ширина и абхазки Лии Кации было двое детей — сын Нури и дочь Нуца. Нуца рассказывала потом, что детство у неё было обычное, сельское: школа, игры с соседскими детьми, десятилетка. Девочкой она бегала по тем же дворам, что и все, и однажды, уже подростком, услышала на улице, как двое мужчин обсуждают её, уверенные, что она не поймёт. Нуца резко ответила им по-абхазски."
+        en: "Shirin and the Abkhaz woman Liya Katsia had two children, a son, Nuri, and a daughter, Nutsa. Nutsa later said that hers had been an ordinary village childhood: school, games with the neighbours' children, ten years of schooling. As a little girl she ran around the same yards as everyone else, and once, already a teenager, she heard two men discussing her in the street, certain that she would not understand. Nutsa answered them sharply in Abkhaz."
+      - id: text-1
+        role: text
+        draft: false
+        ru: С матерью было сложнее. Лия ушла из семьи, когда дети были маленькими, и вернулась только в старости; Нуца ухаживала за ней до конца. «Бабушка редко говорила о своей матери», — вспоминала Диана.
+        en: Things were more complicated with her mother. Liya left the family when the children were small and returned only in old age; Nutsa cared for her until the end. “Grandmother rarely spoke about her mother,” Diana recalled.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Нуца окончила медицинское училище в Сухуме, поработала в сельской больнице, а в 1949 году поступила в Тбилисский медицинский институт и поселилась в общежитии, где жили студенты самых разных национальностей. Брат Нури к тому времени уже погиб: он служил на Черноморском флоте и, по семейной рукописи, погиб в 1942 году. Когда Кикнадзе в 1958 году заговорил с Ширином о сыне, старик замолчал. А о дочери говорил с гордостью и показал её фотографию."
+        en: "Nutsa graduated from medical college in Sukhum, worked at a village hospital, and in 1949 entered the Tbilisi Medical Institute, moving into a dormitory where students of many nationalities lived. By then her brother Nuri was already dead: he had served in the Black Sea Fleet and, according to the family manuscript, was killed in 1942. When Kiknadze asked Shirin about his son in 1958, the old man fell silent. But he spoke proudly of his daughter and showed her photograph."
   - id: letter
     kind: story
-    name: {en: "letter", ru: "letter"}
+    name:
+      ru: «Здравствуйте, незнакомая Нуца!»
+      en: “Hello, Nutsa, whom I have never met!”
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: letter-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Комната с окном и веранда с другой стороны.
+            en: A room with a window and a veranda on the other side.
         - file: letter-semyon.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Мужчина читает газету за столом с письмом.
+            en: A man reads a newspaper at a table with a letter.
         - file: letter-nutsa.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Молодая женщина открывает письмо на веранде.
+            en: A young woman opens a letter on a veranda.
         - file: letter-envelope.webp
           depth: 30
           role: figure
-          alt: ""
+          alt:
+            ru: Конверт с марками.
+            en: An envelope with stamps.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: «Здравствуйте, незнакомая Нуца!»
+        en: “Hello, Nutsa, whom I have never met!”
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "Однажды газета напечатала фотографию студентки-медички Нуцы Абаш. Где-то в России её увидел Семён Бобылев — бывший фронтовик, крестьянский сын из-под Орла, призванный в 1941-м и прошедший войну, а теперь техник в лесхозе. Он написал ей письмо, начинавшееся словами: «Здравствуйте, незнакомая Нуца!»"
+        en: "One day a newspaper printed a photograph of the medical student Nutsa Abash. Somewhere in Russia, Semyon Bobylev saw it — a war veteran, a peasant's son from near Oryol, called up in 1941 and a survivor of the war, now a technician at a forestry enterprise. He wrote her a letter that began: “Hello, Nutsa, whom I have never met!”"
+      - id: text-1
+        role: text
+        draft: false
+        ru: «Мы с ним сначала просто переписывались», — рассказывала Нуца много лет спустя. Переписка шла годами; в разных пересказах Семён писал то из-под Рязани, то из Донецка. Наконец он приехал в Тбилиси, и Нуца встретила его на вокзале. По семейной рукописи, телеграмма пришла 30 апреля 1952 года, 1 мая Семён сошёл с поезда, а 5 мая они расписались. Американскому журналисту Нуца рассказывала, что все друзья радовались за них и желали счастья.
+        en: “At first we just wrote to each other,” Nutsa recalled many years later. The correspondence went on for years; in different accounts, Semyon wrote from near Ryazan or from Donetsk. At last he came to Tbilisi, and Nutsa met him at the station. According to the family manuscript, the telegram arrived on 30 April 1952, Semyon stepped off the train on 1 May, and they registered their marriage on 5 May. Nutsa told the American journalist that all their friends had been happy for them and wished them well.
+      - id: text-2
+        role: text
+        draft: false
+        ru: Семён объяснял потом американскому журналисту, почему написал незнакомой девушке, и говорил о фронтовом братстве людей разных народов. У Нуцы и Семёна родились дочь Наира и сын Вячеслав. В 1960-е семья переехала в Сухум, и с 1965 года Нуца работала в роддоме. Сколько детей она приняла, точно никто не считал; в семье называют семь тысяч. Сухумский журналист Инал Хашиг рассказывает, что и его принимала она.
+        en: Semyon later explained to the American journalist why he had written to a girl he did not know, and spoke of the brotherhood between people of different nations at the front. Nutsa and Semyon had a daughter, Naira, and a son, Vyacheslav. In the 1960s the family moved to Sukhum, and from 1965 Nutsa worked at the maternity hospital. No one kept an exact count of the babies she delivered; the family says seven thousand. The Sukhum journalist Inal Khashig says that she delivered him too.
   - id: bus
     kind: story
-    name: {en: "bus", ru: "bus"}
+    name:
+      ru: 1973. Сухум — Тбилиси
+      en: 1973. Sukhum — Tbilisi
     art:
       generated: true
-      aspect: "2 / 3"
+      aspect: 2 / 3
       layers:
         - file: bus-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Извилистая горная дорога над рекой.
+            en: A winding mountain road above a river.
         - file: bus-bus.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Междугородний автобус с водителем за рулём.
+            en: An intercity bus with its driver at the wheel.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: 1973. Сухум — Тбилиси
+        en: 1973. Sukhum — Tbilisi
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: В феврале 1973 года американская чернокожая газета Afro-American напечатала три статьи Славы Тайнса о поездке в Абхазию. Отправила его туда Лили Голден — дочь чернокожего американского агронома, переехавшего в СССР в 1930-е, сама исследовательница истории африканцев в России, которая объездила эти сёла раньше. Тайнс побывал в Адзюбже и в Сухуме и поговорил с семьёй.
+        en: In February 1973, the Black American newspaper Afro-American published three articles by Slava Tynes about a journey to Abkhazia. Lily Golden had sent him there — the daughter of a Black American agronomist who moved to the USSR in the 1930s, herself a researcher into the history of Africans in Russia, who had visited these villages before. Tynes went to Adzyubzha and Sukhum and spoke to the family.
+      - id: text-1
+        role: text
+        draft: false
+        ru: Нуце тогда было за сорок. Она говорила Тайнсу, что никогда не встречала ничего, кроме уважения. Семён рассказывал о войне. А двоюродный брат Нуцы, Шамиль Чанба, сын её тётки Кампыч, водил междугородний автобус по горной дороге из Сухума в Тбилиси. Жена у него была русская, Мария, старшая дочь Маргарита как раз заканчивала школу, младшая, Таня, ещё училась.
+        en: Nutsa was then in her forties. She told Tynes that she had never encountered anything but respect. Semyon spoke about the war. And Nutsa's cousin Shamil Chanba, the son of her aunt Kampych, drove an intercity bus along the mountain road from Sukhum to Tbilisi. His wife, Maria, was Russian; their elder daughter, Margarita, was just finishing school, while the younger, Tanya, was still a pupil.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "Шамиль сказал американцу фразу, которую потом много раз повторяли: что он чёрный — и гордится этим. И что никто никогда его этим не унижал. Через семнадцать лет, в 1990 году, сухумская газета «Авангард» опишет его снова: в большой кепке, как носят в Абхазии, он встаёт в пять утра, через день водит маршрутку РАФ и получает сто двадцать рублей, а в выходные до заката возится на своём участке с мандаринами, лимонами и апельсинами. У него дом, машина и сад."
+        en: "Shamil told the American something that would be repeated many times: that he was Black and proud of it. And that no one had ever humiliated him for it. Seventeen years later, in 1990, the Sukhum newspaper Avangard would describe him again: in the large cap worn in Abkhazia, he rises at five in the morning, drives a RAF minibus every other day and earns a hundred and twenty roubles, and on his days off tends his plot of tangerines, lemons and oranges until sunset. He has a house, a car and a garden."
   - id: zana
     kind: story
-    name: {en: "zana", ru: "zana"}
+    name:
+      ru: Зана из Тхины
+      en: Zana of Tkhina
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: zana-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Лес и родник в утреннем тумане.
+            en: A forest and a spring in morning mist.
         - file: zana-zana.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Женщина в простом платье стоит у родника.
+            en: A woman in a plain dress stands by a spring.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Зана из Тхины
+        en: Zana of Tkhina
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: В соседнем краю, в селе Тхина на реке Моква, была своя история, совсем другая — и куда более страшная. В конце XIX века там жила женщина по имени Зана. Как она туда попала, неизвестно; рассказывали, что её поймали в лесу, что её несколько раз перепродавали и что последним её хозяином был местный дворянин Эджи Генаба. Она носила воду, таскала мешки с мельницы, снимала с хозяина сапоги. Умерла она около 1890 года, оставив двух сыновей и двух дочерей. Младший, Хвит, дожил до 1954 года, был дважды женат, и его дочь Раиса работала на почте.
+        en: In a neighbouring area, in the village of Tkhina on the Mokva River, there was another story, quite different and far more terrible. A woman named Zana lived there in the late nineteenth century. How she came there is unknown; it was said that she had been caught in the forest, sold several times, and that her last owner was a local nobleman, Edzhi Genaba. She carried water, hauled sacks from the mill and pulled off her master's boots. She died around 1890, leaving two sons and two daughters. The youngest, Khvit, lived until 1954, married twice, and had a daughter, Raisa, who worked at the post office.
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Вокруг Заны десятилетиями громоздили небылицы: что она была «дикой женщиной», реликтовым гоминоидом, снежным человеком. Искатели «снежного человека» раскапывали сельское кладбище. В 2021 году генетики исследовали останки и доказали то, что должно было быть очевидно: Зана была человеком, женщиной с недавними африканскими, преимущественно восточноафриканскими, корнями, а Хвит — её сыном. Внучка Раиса говорила одному из этих искателей: «Бабушку в лесу нашли»."
+        en: "For decades, fantastical stories accumulated around Zana: that she was a “wild woman”, a relict hominoid, a yeti. Yeti hunters dug up the village cemetery. In 2021, geneticists studied the remains and proved what should have been obvious: Zana was a human being, a woman with recent African, predominantly East African, ancestry, and Khvit was her son. Her granddaughter Raisa told one of these seekers: “Grandmother was found in the forest.”"
+      - id: text-2
+        role: text
+        draft: false
+        ru: К Абашам Зана, насколько известно, отношения не имела. Но её история — напоминание, как близко к рабству и как далеко от человеческого отношения проходила жизнь африканцев на этом берегу.
+        en: As far as is known, Zana had no connection to the Abashes. But her story is a reminder of how close to slavery, and how far from humane treatment, the lives of Africans on this shore could be.
   - id: war
     kind: story
-    name: {en: "war", ru: "war"}
+    name:
+      ru: 1992–1993
+      en: 1992–1993
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: war-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Подвал с койками, лампой и мешками с песком.
+            en: A cellar with cots, a lamp and sandbags.
         - file: war-mothers.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Две молодые женщины отдыхают на койках.
+            en: Two young women rest on cots.
         - file: war-doctor.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Пожилая врач держит завёрнутого младенца.
+            en: An elderly doctor holds a wrapped newborn.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: 1992–1993
+        en: 1992–1993
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Осенью 1992 года в Абхазии началась война. В октябре, по сообщениям ТАСС, которые потом привела в своём докладе Human Rights Watch, обстреляли Адзюбжу, Кындыг и Тамыш — те самые сёла нижнего Кодора. Что стало с чёрными дворами, никто не описал; известно, что после войны их там почти не осталось.
+        en: War broke out in Abkhazia in the autumn of 1992. In October, according to TASS reports later cited in a Human Rights Watch report, Adzyubzha, Kyndyg and Tamysh were shelled — the very villages of the lower Kodor. No one described what happened to the Black households; what is known is that almost none remained there after the war.
+      - id: text-1
+        role: text
+        draft: false
+        ru: Нуца пережила войну в Сухуме, в подвале. Корреспондентке «МК» она рассказывала, как к ним приходил грузин и говорил о ней, о её чёрной коже, о её русских детях и украинских внуках. Что стояло за этим разговором, она не объясняла. После войны её звали переехать в Тбилиси, где она когда-то училась. Нуца отказалась.
+        en: Nutsa survived the war in a cellar in Sukhum. She told the Moskovsky Komsomolets correspondent how a Georgian man would come and talk about her, her Black skin, her Russian children and her Ukrainian grandchildren. She did not explain what lay behind this conversation. After the war she was invited to move to Tbilisi, where she had once studied. Nutsa refused.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "До войны к ней приезжали эфиопские студенты из Харькова, которые называли её мамой. После войны они перестали приезжать. Наира не могла съездить к родне мужа на Украину — не было нужного паспорта. Почта не ходила, свет давали по часам. Но на столе у Нуцы стояло анджапсандали — тушёные вперемешку овощи, которые готовила её невестка-абхазка, и в семье шутили, что их семья такая же: всё вместе."
+        en: "Before the war, Ethiopian students from Kharkiv used to visit her and call her mother. After the war they stopped coming. Naira could not visit her husband's relatives in Ukraine: she did not have the necessary passport. There was no post, and electricity came on for a few hours at a time. But on Nutsa's table stood anjapsandali — a mixture of stewed vegetables made by her Abkhaz daughter-in-law — and the family joked that they were like that too: everything together."
   - id: caucasian
     kind: story
-    name: {en: "caucasian", ru: "caucasian"}
+    name:
+      ru: Кавказский человек
+      en: A person of the Caucasus
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: caucasian-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Автостанция в Сухуме, рядом кипарисы.
+            en: A bus station in Sukhum with cypresses nearby.
         - file: caucasian-camera.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Фотограф опускает камеру.
+            en: A photographer lowers his camera.
         - file: caucasian-driver.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Пожилой мужчина в кепке стоит, скрестив руки.
+            en: An older man in a cap stands with his arms folded.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Кавказский человек
+        en: A person of the Caucasus
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: "В 1995 году к Шамилю Чанбе приехал московский журналист Георгий Зотов. Шамилю было шестьдесят пять; вместе с дочерью он принял гостя, налил гостю инжировой водки, поднимал длинные тосты и показывал праздничную черкеску. Когда журналист спросил его о происхождении, Шамиль ответил: «Я родился на Кавказе!» И ещё: «Я кавказский человек». Расовых ярлыков он не любил."
+        en: "In 1995, the Moscow journalist Georgy Zotov visited Shamil Chanba. Shamil was sixty-five; together with his daughter, he welcomed the visitor, poured him fig vodka, offered long toasts and showed him his festive cherkeska. When the journalist asked about his origins, Shamil replied: “I was born in the Caucasus!” And also: “I am a person of the Caucasus.” He disliked racial labels."
+      - id: text-1
+        role: text
+        draft: false
+        ru: Другой пожилой человек, у самой грузинской границы, с Зотовым говорить отказался. Он устал, что к нему ездят смотреть. «Я себя чувствую вроде зверя в зоопарке», — сказал он.
+        en: Another elderly man, close to the Georgian border, refused to speak to Zotov. He was tired of people coming to look at him. “I feel like an animal in a zoo,” he said.
+      - id: text-2
+        role: text
+        draft: false
+        ru: "После войны многие разъехались: кто в Сухум, кто в Россию, кто, как рассказывают, через Турцию в Америку. Но внуки и правнуки Амбера остались — просто большинство из них уже не похожи на прадеда."
+        en: "After the war many people moved away: some to Sukhum, some to Russia, some, it is said, through Turkey to America. But Amber's grandchildren and great-grandchildren remained — it was simply that most of them no longer looked like their great-grandfather."
   - id: grandchildren
     kind: story
-    name: {en: "grandchildren", ru: "grandchildren"}
+    name:
+      ru: Внуки
+      en: Grandchildren
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: grandchildren-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Стол со старыми фотографиями и документами.
+            en: A table covered with old photographs and documents.
         - file: grandchildren-diana.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Молодая женщина разбирает фотографии.
+            en: A young woman sorts photographs.
         - file: grandchildren-child.webp
           depth: 22
           role: figure
-          alt: ""
+          alt:
+            ru: Ребёнок рассматривает фотографию.
+            en: A child looks at a photograph.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Внуки
+        en: Grandchildren
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Нуца умерла 22 сентября 2006 года. За четыре месяца до этого, на её семьдесят девятый день рождения, к ней пришёл журналист Виталий Шария с цветами и свежими газетами и сфотографировал её. Муж, Семён, умер раньше. Его рукопись о семье — семьдесят страниц — осталась у детей.
+        en: Nutsa died on 22 September 2006. Four months earlier, on her seventy-ninth birthday, the journalist Vitaly Sharia had visited with flowers and fresh newspapers and photographed her. Her husband, Semyon, had died before her. His manuscript about the family — seventy pages — remained with the children.
+      - id: text-1
+        role: text
+        draft: false
+        ru: "Наира Бобылева стала врачом, как мать, а в 2010-е возглавляла социальную службу Сухума. В 2008 году, после избрания Барака Обамы, она по подсказке Шарии написала ему открытое письмо о признании Абхазии и там же — о семье: «но мы хорошо знаем о своих корнях и чтим память своих предков». Её брат Вячеслав стал инженером."
+        en: "Naira Bobyleva became a doctor like her mother and, in the 2010s, headed Sukhum's social service. In 2008, after Barack Obama's election, at Sharia's suggestion she wrote him an open letter about recognising Abkhazia, and in it spoke of the family too: “but we know our roots well and honour the memory of our ancestors”. Her brother Vyacheslav became an engineer."
+      - id: text-2
+        role: text
+        draft: false
+        ru: "В 2017 году корреспондентка агентства Sputnik пришла к внучке Нуцы, Диане. Диана разложила на столе чёрно-белые фотографии из семейного архива: юная Нуца у камина, прадед Ширин, прабабушка Лия, эфиопские студенты, которые снимали у них кино. Показала она и белую вязаную салфетку — работу Нуцы, которая любила повторять: «Если будешь чай низать, научишься и вязать». Диана улыбалась вопросам, которые её семья слышала полтора века. Раньше эту историю рассказывала бабушка. «Теперь ее рассказываю я», — сказала Диана."
+        en: "In 2017, a correspondent for Sputnik visited Nutsa's granddaughter Diana. Diana spread black-and-white photographs from the family archive across the table: young Nutsa by a fireplace, her great-grandfather Shirin, her great-grandmother Liya, Ethiopian students who had filmed at their home. She also showed a white crocheted doily made by Nutsa, who liked to say: “If you string tea, you'll learn to knit too.” Diana smiled at the questions her family had been hearing for a century and a half. Her grandmother used to tell this story. “Now I tell it,” Diana said."
   - id: family
     kind: tree
-    name: {en: "family", ru: "family"}
+    name:
+      ru: Семья
+      en: The family
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Семья
+        en: The family
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Ниже — родословная Абашей, какой её помнит семья, и родня, которая упоминается в этом выпуске. Нажмите на имя, чтобы вернуться к рассказу о человеке.
+        en: Below is the Abash family tree as the family remembers it, together with the relatives mentioned in this feature. Click a name to return to that person's story.
+    people:
+      - id: khalima
+        name:
+          ru: Халима
+          en: Khalima
+        note:
+          ru: По семейному преданию, привезена на абхазский берег в 1840-х вместе с сыном.
+          en: According to family tradition, brought to the Abkhaz shore in the 1840s with her son.
+        scene: amber
+      - id: amber
+        name:
+          ru: Амбер Абаш
+          en: Amber Abash
+        years:
+          ru: 1840-е — 1909
+          en: 1840s — 1909
+        note:
+          ru: Привезён восьмилетним; крестьянин в Адзюбже, отец двенадцати детей.
+          en: Brought here at the age of eight; a peasant in Adzyubzha, father of twelve children.
+        parents:
+          - khalima
+        scene: amber
+      - id: sofia
+        name:
+          ru: Софья
+          en: Sofia
+        years:
+          ru: † 1951 или 1952
+          en: † 1951 or 1952
+        note:
+          ru: Абхазка из Кындыга, жена Амбера, знахарка; прожила, по рассказам, больше ста десяти лет.
+          en: An Abkhaz woman from Kyndyg, Amber's wife, a healer; said to have lived for more than a hundred and ten years.
+        scene: sofia
+      - id: shaaban
+        name:
+          ru: Шаабан Абаш
+          en: Shaaban Abash
+        years:
+          ru: около 1890 — 1943
+          en: c. 1890 — 1943
+        note:
+          ru: Георгиевский кавалер, красный кавалерист, член ЦИК Абхазии.
+          en: Recipient of the Cross of St George, Red cavalryman, member of Abkhazia's Central Executive Committee.
+        parents:
+          - amber
+          - sofia
+        scene: dniester
+      - id: shirin
+        name:
+          ru: Ширин Абаш
+          en: Shirin Abash
+        years:
+          ru: † 1958
+          en: † 1958
+        note:
+          ru: Табаковод, один из организаторов колхоза в Адзюбже.
+          en: Tobacco grower, one of the organisers of the collective farm in Adzyubzha.
+        parents:
+          - amber
+          - sofia
+        scene: tobacco
+      - id: kampych
+        name:
+          ru: Кампыч (Компич)
+          en: Kampych (Kompich)
+        note:
+          ru: Сестра Ширина и Шаабана, колхозница; вышла замуж в род Чанба.
+          en: Sister of Shirin and Shaaban, collective farmer; married into the Chanba clan.
+        parents:
+          - amber
+          - sofia
+        scene: music
+      - id: ksenia
+        name:
+          ru: Ксения
+          en: Ksenia
+        note:
+          ru: Сестра Ширина, колхозница.
+          en: Shirin's sister, a collective farmer.
+        parents:
+          - amber
+          - sofia
+        scene: music
+      - id: khrushit
+        name:
+          ru: Хрушит
+          en: Khrushit
+        note:
+          ru: Младший брат; пел и играл на скрипке, умер от оспы.
+          en: The youngest brother; sang and played the violin, died of smallpox.
+        parents:
+          - amber
+          - sofia
+        scene: music
+      - id: liya
+        name:
+          ru: Лия Кация
+          en: Liya Katsia
+        note:
+          ru: Абхазка, жена Ширина, мать Нуцы.
+          en: An Abkhaz woman, Shirin's wife and Nutsa's mother.
+        scene: tbilisi
+      - id: lili
+        name:
+          ru: Лили Киут
+          en: Lili Kiut
+        note:
+          ru: Жена Шаабана.
+          en: Shaaban's wife.
+        scene: shaaban
+      - id: valery
+        name:
+          ru: Валерий
+          en: Valery
+        note:
+          ru: Сын Шаабана.
+          en: Shaaban's son.
+        parents:
+          - shaaban
+          - lili
+        scene: shaaban
+      - id: lidia
+        name:
+          ru: Лидия
+          en: Lidia
+        note:
+          ru: Дочь Шаабана.
+          en: Shaaban's daughter.
+        parents:
+          - shaaban
+          - lili
+        scene: shaaban
+      - id: nuri
+        name:
+          ru: Нури Абаш
+          en: Nuri Abash
+        years:
+          ru: † 1942
+          en: † 1942
+        note:
+          ru: Сын Ширина, моряк Черноморского флота, погиб на войне.
+          en: Shirin's son, a sailor in the Black Sea Fleet, killed in the war.
+        parents:
+          - shirin
+          - liya
+        scene: tbilisi
+      - id: nutsa
+        name:
+          ru: Нуца Абаш-Бобылева
+          en: Nutsa Abash-Bobyleva
+        years:
+          ru: 1927 — 2006
+          en: 1927 — 2006
+        note:
+          ru: Акушерка и гинеколог сухумского роддома.
+          en: Midwife and gynaecologist at Sukhum's maternity hospital.
+        parents:
+          - shirin
+          - liya
+        scene: question
+      - id: semyon
+        name:
+          ru: Семён Бобылев
+          en: Semyon Bobylev
+        years:
+          ru: 1922 — 1989
+          en: 1922 — 1989
+        note:
+          ru: Фронтовик, муж Нуцы; написал семейную рукопись.
+          en: War veteran, Nutsa's husband; wrote the family manuscript.
+        scene: letter
+      - id: shamil
+        name:
+          ru: Шамиль Чанба
+          en: Shamil Chanba
+        note:
+          ru: Сын Кампыч, водитель автобуса Сухум — Тбилиси.
+          en: Kampych's son, driver of the Sukhum — Tbilisi bus.
+        parents:
+          - kampych
+        scene: bus
+      - id: maria
+        name:
+          ru: Мария
+          en: Maria
+        note:
+          ru: Жена Шамиля.
+          en: Shamil's wife.
+        scene: bus
+      - id: margarita
+        name:
+          ru: Маргарита
+          en: Margarita
+        note:
+          ru: Старшая дочь Шамиля.
+          en: Shamil's elder daughter.
+        parents:
+          - shamil
+          - maria
+        scene: bus
+      - id: tanya
+        name:
+          ru: Таня
+          en: Tanya
+        note:
+          ru: Младшая дочь Шамиля.
+          en: Shamil's younger daughter.
+        parents:
+          - shamil
+          - maria
+        scene: bus
+      - id: naira
+        name:
+          ru: Наира Бобылева
+          en: Naira Bobyleva
+        years:
+          ru: род. 1955
+          en: b. 1955
+        note:
+          ru: Врач, руководила социальной службой Сухума.
+          en: Doctor, headed Sukhum's social service.
+        parents:
+          - nutsa
+          - semyon
+        scene: grandchildren
+      - id: vyacheslav
+        name:
+          ru: Вячеслав Бобылев
+          en: Vyacheslav Bobylev
+        years:
+          ru: род. 1957
+          en: b. 1957
+        note:
+          ru: Инженер.
+          en: Engineer.
+        parents:
+          - nutsa
+          - semyon
+        scene: grandchildren
+      - id: diana
+        name:
+          ru: Диана Бобылева
+          en: Diana Bobyleva
+        note:
+          ru: Внучка Нуцы, хранительница семейной истории.
+          en: Nutsa's granddaughter, keeper of the family history.
+        generation: 6
+        scene: grandchildren
   - id: final
     kind: final
-    name: {en: "final", ru: "final"}
+    name:
+      ru: Дом
+      en: Home
     art:
       generated: true
-      aspect: "3 / 2"
+      aspect: 3 / 2
       layers:
         - file: final-plate.webp
           depth: 6
-          alt: ""
+          alt:
+            ru: Большое дерево над долиной Кодора на закате.
+            en: A large tree above the Kodor valley at sunset.
         - file: final-generations.webp
           depth: 14
           role: figure
-          alt: ""
+          alt:
+            ru: Люди нескольких поколений, мальчик держит женщину за руку.
+            en: People of several generations, a boy holding a woman's hand.
     blocks:
       - id: title
         role: title
-        draft: true
-        en: "TODO"
-        ru: "TODO"
+        draft: false
+        ru: Дом
+        en: Home
       - id: text-0
         role: text
-        draft: true
-        en: "TODO"
-        ru: "TODO"
-
+        draft: false
+        ru: "В 2024 году журналист Иван Захаренко писал, что из семьи Чанба в Абхазии осталась одна Рита — седая, курчавая. Может быть, это та самая Маргарита, которая в 1973 году заканчивала школу. В Абхазии до сих пор живут потомки Амбера: врачи, инженеры, учителя, их дети и внуки, абхазы."
+        en: "In 2024, the journalist Ivan Zakharenko wrote that only Rita of the Chanba family remained in Abkhazia — grey-haired, curly-haired. Perhaps she is the same Margarita who was finishing school in 1973. Amber's descendants still live in Abkhazia: doctors, engineers, teachers, their children and grandchildren, Abkhaz people."
+      - id: text-1
+        role: text
+        draft: false
+        ru: Нуца Абаш прожила семьдесят девять лет, приняла тысячи детей, пережила две войны и ни разу не согласилась уехать. Корреспонденты всю жизнь спрашивали её, откуда она. Она отвечала, что не знает, откуда привезли деда, — зато точно знает, где её дом. «Абхазкой, конечно. Я здесь родилась и выросла. Это — мой дом...»
+        en: Nutsa Abash lived for seventy-nine years, delivered thousands of babies, survived two wars and never agreed to leave. Correspondents asked her all her life where she was from. She answered that she did not know where her grandfather had been brought from — but she knew exactly where her home was. “Abkhaz, of course. I was born and grew up here. This is my home...”
+    sources:
+      - label:
+          ru: А. Кикнадзе. «Счастье старого негра». «Заря Востока», 17 августа 1958
+          en: A. Kiknadze. "The Happiness of an Old Negro". Zarya Vostoka, 17 August 1958
+        url: https://dspace.nplg.gov.ge/bitstream/1234/493082/1/Zaria_Vostoka_1958_N191.pdf
+      - label:
+          ru: Е. Марков. Письмо в газету «Кавказ», № 78, 4 апреля 1913
+          en: E. Markov. Letter to Kavkaz, no. 78, 4 April 1913
+        url: https://commons.wikimedia.org/wiki/File:Kavkaz_1913_N78.pdf
+      - label:
+          ru: Н. Передельская. «Хижина тёти Нуцы». «Московский комсомолец», 23 мая 2003
+          en: N. Peredelskaya. ‘Aunt Nutsa's Cabin’. Moskovsky Komsomolets, 23 May 2003
+        url: https://www.mk.ru/editions/daily/article/2003/05/23/135946-hizhina-teti-nutsyi.html
+      - label:
+          ru: Slava Tynes. The Afro-American, февраль 1973, часть 1
+          en: Slava Tynes. The Afro-American, February 1973, part 1
+        url: https://www.abkhazworld.com/aw/publications/archives/971-when-did-africans-get-to-soviet-union-1973
+      - label:
+          ru: Slava Tynes. The Afro-American, февраль 1973, часть 2
+          en: Slava Tynes. The Afro-American, February 1973, part 2
+        url: https://www.abkhazworld.com/aw/publications/archives/972-many-africans-came-to-the-soviet-afro-american-part-ii
+      - label:
+          ru: Slava Tynes. The Afro-American, февраль 1973, часть 3
+          en: Slava Tynes. The Afro-American, February 1973, part 3
+        url: https://www.abkhazworld.com/aw/publications/archives/967-skin-color-creates-no-barrier-afro-american-final-1973
+      - label:
+          ru: "А. Квициния. Африканцы в Абхазии: эфиопская родословная одной семьи. Sputnik Абхазия, 2017"
+          en: "A. Kvitsinia. Africans in Abkhazia: One Family's Ethiopian Ancestry. Sputnik Abkhazia, 2017"
+        url: https://sputnik-abkhazia.ru/20211007/Afrikantsy-v-Abkhazii-efiopskaya-rodoslovnaya-odnoy-semi-1020373329.html
+      - label:
+          ru: В. Шария. «Эхо Кавказа», 2020, часть 1
+          en: V. Sharia. Ekho Kavkaza, 2020, part 1
+        url: https://www.ekhokavkaza.com/a/30659639.html
+      - label:
+          ru: В. Шария. «Эхо Кавказа», 2020, часть 2
+          en: V. Sharia. Ekho Kavkaza, 2020, part 2
+        url: https://www.ekhokavkaza.com/a/30699123.html
+      - label:
+          ru: Г. Зотов. «Аргументы и факты», 8 октября 2020
+          en: G. Zotov. Argumenty i Fakty, 8 October 2020
+        url: https://aif.ru/society/history/delo_tyomnoe_kuda_propali_kavkazskie_negry_schitavshie_sssr_svoey_rodinoy
+      - label:
+          ru: Albert Parry. Negroes in Russia. Opportunity, октябрь 1925
+          en: Albert Parry. Negroes in Russia. Opportunity, October 1925
+        url: https://archive.org/details/sim_opportunity-a-journal-of-negro-life_1925-10_3_34/page/306/mode/2up
+      - label:
+          ru: Allison Blakely. Russia and the Negro, 1986
+          en: Allison Blakely. Russia and the Negro, 1986
+        url: https://abkhazworld.com/aw/Pdf/Russia_and_the_Negro_Blacks.pdf
+      - label:
+          ru: Ш. Д. Инал-ипа. «Этнографическое обозрение», 1990, № 1
+          en: Sh. D. Inal-ipa. Etnograficheskoe Obozrenie, 1990, no. 1
+        url: https://eo.iea.ras.ru/wp-content/uploads/1990/01/eoarchive_1990_1_038_inal-ipa.pdf
+      - label:
+          ru: Л. Цвижба. Абхазская сотня на фронтах Первой мировой войны
+          en: L. Tsvizhba. The Abkhaz Sotnia on the Fronts of the First World War
+        url: https://apsnyteka.org/1084-tsvizhba_l_abkhazskaya_sotnya_na_frontakh_pervoi_mirovoi_voiny.html
+      - label:
+          ru: Richard Halliburton. Seven League Boots, глава XVII
+          en: Richard Halliburton. Seven League Boots, chapter XVII
+        url: https://archive.org/details/dli.ministry.22624
+      - label:
+          ru: Ф. Искандер. «Сандро из Чегема», книга 2, глава 19
+          en: F. Iskander. Sandro of Chegem, book 2, chapter 19
+        url: https://www.lib.ru/FISKANDER/sandro2.txt
+      - label:
+          ru: Генетическое исследование останков Заны и Хвита, 2021
+          en: Genetic study of Zana's and Khvit's remains, 2021
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9744565/
+      - label:
+          ru: Human Rights Watch. Georgia/Abkhazia, 1995
+          en: Human Rights Watch. Georgia/Abkhazia, 1995
+        url: https://www.hrw.org/reports/1995/Georgia2.htm
+      - label:
+          ru: И. Захаренко. Зарубежом, 2024 (с выдержкой из «Авангарда», 1990)
+          en: I. Zakharenko. Zarubezhom, 2024 (with an excerpt from Avangard, 1990)
+        url: https://zarubejom.ru/photo/abkhazskie-negry/
 art:
   - id: adzyubzha
     kind: photo
@@ -638,4 +1447,3 @@ art:
       en: Library of Congress · LCCN 2018679763 · Public domain. Regional context.
       ru: Библиотека Конгресса · LCCN 2018679763 · Общественное достояние. Контекст региона.
     source: https://www.loc.gov/item/2018679763/
-
