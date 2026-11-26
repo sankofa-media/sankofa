@@ -1,10 +1,18 @@
 # Local editorial preview
 
-This project is intentionally absent from `../index.yaml` order. Text blocks
-remain the editor's TODOs. Add `places`, `people` and `sources` to the map,
-tree and final scenes respectively; their bilingual fields are validated by
-the shared model. Coordinates are percentages on the schematic map, not GPS.
-No family relationships or village locations are inferred from the skeleton.
+This project is intentionally absent from `../index.yaml` order. The final editorial text is bilingual. Places, people and sources are validated
+by the shared model. `geography.json` records researched coordinates and a
+simplified OpenStreetMap coastline and Kodor course (ODbL 1.0). Run
+`node scripts/build-afro-abkhazians-map.mjs` from `web/` to regenerate the
+SVG paths and map percentages using the same geographic bounds.
+
+The tree uses one-based generations; `generation` is optional only when
+parents are absent. Co-parents without ancestry share their partner's row.
+Diana is in generation 6; no undocumented parent link is inferred.
+
+Layer descriptions follow the supplied scene brief. Final image files are
+still pending; check these descriptions against the delivered layers before
+publication. The declared asset list remains unchanged.
 
 From `web/`, after `npm ci`:
 
