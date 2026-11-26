@@ -4,7 +4,7 @@ import YAML from 'yaml';
 
 const source = YAML.parse(readFileSync(new URL('../../content/features/afro-abkhazians/feature.yaml', import.meta.url), 'utf8'));
 
-test('preview renders the skeleton and remains outside the public catalogue', async ({ page }) => {
+test('preview renders the final text and remains outside the public catalogue', async ({ page }) => {
   await page.goto('/ru/features/afro-abkhazians/');
   await expect(page.locator('.afro-abkhazians .ft-scene')).toHaveCount(source.scenes.length);
   for (const scene of source.scenes) {
@@ -25,29 +25,20 @@ test('preview renders the skeleton and remains outside the public catalogue', as
 });
 
 test('map notes, tree navigation and system calm mode work with editorial data', async ({ page }) => {
-  // The supplied skeleton deliberately has no researched lists yet.
-  await page.route(/data\/(?:cache\/)?features\/afro-abkhazians[^/]*\.json/, async route => {
-    const response = await route.fetch();
-    const data = await response.json();
-    data.scenes.find((s: { kind: string }) => s.kind === 'map').places = [
-      { id: 'test-village', name: { en: 'Test village', ru: 'Тестовое село' }, x: 40, y: 50, note: { en: 'Test note', ru: 'Тестовая заметка' } },
-    ];
-    data.scenes.find((s: { kind: string }) => s.kind === 'tree').people = [
-      { id: 'parent', name: { en: 'Parent', ru: 'Родитель' }, note: { en: 'Test', ru: 'Тест' } },
-      { id: 'child', name: { en: 'Child', ru: 'Ребёнок' }, note: { en: 'Test', ru: 'Тест' }, parents: ['parent'], scene: 'question' },
-    ];
-    data.scenes.find((s: { kind: string }) => s.kind === 'final').sources = [
-      { label: { en: 'Test source', ru: 'Тестовый источник' }, url: 'https://example.org/source' },
-    ];
-    await route.fulfill({ response, json: data });
-  });
   await page.goto('/ru/features/afro-abkhazians/');
-  await expect(page.locator('.aa-sources a')).toHaveAttribute('href', 'https://example.org/source');
-  await page.locator('.aa-pin').click();
-  await expect(page.locator('.aa-map-note')).toContainText('Тестовая заметка');
-  await expect(page.locator('.aa-pin')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.aa-generation')).toHaveCount(2);
-  await page.locator('[data-person="child"] button').click();
+  await expect(page.locator('.aa-sources a')).toHaveCount(19);
+  await expect(page.locator('.aa-sources a').first()).toHaveAttribute('href', source.scenes.find((s: { id: string }) => s.id === 'final').sources[0].url);
+  await page.locator('[data-place="achandara"]').click();
+  await expect(page.locator('.aa-map-note')).toContainText('северо-западнее Сухума');
+  await expect(page.locator('[data-place="achandara"]')).toHaveAttribute('aria-expanded', 'true');
+  for (const place of source.scenes.find((s: { id: string }) => s.id === 'kodor').places) {
+    await page.locator(`[data-place="${place.id}"]`).click();
+    await expect(page.locator('.aa-map-note')).toContainText(place.note.ru);
+  }
+  await expect(page.locator('.aa-generation')).toHaveCount(6);
+  await expect(page.locator('[data-generation="6"] [data-person="diana"]')).toHaveCount(1);
+  await expect(page.locator('[data-generation="2"] .aa-person')).toHaveCount(2);
+  await page.locator('[data-person="nutsa"] button').click();
   await expect.poll(() => page.locator('[data-scene="question"]').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(150);
   await page.getByRole('button', { name: 'Спокойный режим', exact: true }).click();
   await expect(page.locator('.afro-abkhazians')).toHaveClass(/aa-calm/);
@@ -60,4 +51,13 @@ test('map notes, tree navigation and system calm mode work with editorial data',
   const transform = await layer.evaluate(el => getComputedStyle(el).transform);
   await page.locator('.ft-sheet').evaluate(el => { el.scrollTop += 150; });
   await expect.poll(() => layer.evaluate(el => getComputedStyle(el).transform)).toBe(transform);
+});
+
+test('English text and dictionary link render without draft placeholders', async ({ page }) => {
+  await page.goto('/features/afro-abkhazians/');
+  await expect(page.locator('[data-scene="question"] [data-block="text-0"]')).toContainText('In the spring of 2003');
+  await expect(page.locator('[data-scene="versions"]')).toContainText('Gannibal');
+  await expect(page.locator('.afro-abkhazians')).not.toContainText('TODO');
+  await expect(page.locator('.aa-pin')).toHaveCount(10);
+  await expect(page.locator('.aa-sources a')).toHaveCount(19);
 });

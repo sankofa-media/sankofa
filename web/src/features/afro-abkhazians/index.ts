@@ -6,7 +6,9 @@ import { Kit } from '../engine/kit';
 import { isCalm, onCalm } from '../engine/calm';
 import { drawing, s } from '../engine/ink';
 import type { FeatureContext, FeatureInstance } from '../host';
-import type { Scene, Person } from '../model';
+import type { Scene } from '../model';
+import { familyRows } from './family';
+import { seaPath, riverPath, mapAspect } from './geography';
 import '../engine/engine.css';
 import './afro-abkhazians.css';
 
@@ -29,38 +31,34 @@ function map(sc: Scene): HTMLElement {
   };
   const note = h('p.aa-map-note', { role: 'status', id: `map-note-${sc.id}` });
   const canvas = drawing('0 0 100 100', 'aa-map-drawing',
-    s('path', { d: 'M0 15 Q20 22 35 43 T80 84 L100 96 L100 100 L0 100 Z', fill: '#b9d6d5' }),
-    s('path', { d: 'M76 0 Q55 20 60 30 T48 57', fill: 'none', stroke: '#467d90', 'stroke-width': 1.5 }),
-    label(61, 21, say('Kodor', 'Кодор')),
-    label(6, 18, say('Sukhum', 'Сухум')),
-    label(65, 88, say('Ochamchira', 'Очамчира')));
+    s('path', { d: seaPath, fill: '#b9d6d5' }),
+    s('path', { d: riverPath, fill: 'none', stroke: '#467d90', 'stroke-width': .45 }),
+    label(60, 40, say('Kodor', 'Кодор')),
+    label(18, 72, say('Black Sea', 'Чёрное море')));
+  canvas.setAttribute('preserveAspectRatio', 'none');
   canvas.classList.remove('ink');
   canvas.removeAttribute('aria-hidden');
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', say('Lower Kodor, Sukhum and Ochamchira', 'Нижний Кодор, Сухум и Очамчира'));
   const pins = (sc.places ?? []).map(p => h('button.aa-pin', {
-    type: 'button', style: `left:${p.x}%;top:${p.y}%`, 'aria-controls': note.id, 'aria-expanded': 'false',
+    type: 'button', 'data-place': p.id, style: `left:${p.x}%;top:${p.y}%`, 'aria-controls': note.id, 'aria-expanded': 'false',
     onclick: (e: Event) => {
       pins.forEach(pin => pin.setAttribute('aria-expanded', 'false'));
       (e.currentTarget as HTMLElement).setAttribute('aria-expanded', 'true');
       note.textContent = `${pick(p.name)} — ${pick(p.note)}`;
     },
   }, pick(p.name)));
-  return h('div.aa-map', {}, h('div.aa-map-canvas', {}, canvas, ...pins), note);
+  return h('div.aa-map', {}, h('div.aa-map-scroll', { tabindex: '0', 'aria-label': say('Village map', 'Карта сёл') },
+    h('div.aa-map-canvas', { style: `aspect-ratio:${mapAspect}` }, canvas, ...pins)), note,
+    h('p.ft-credit', {}, link('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors · ODbL')));
 }
 
 function tree(kit: Kit, sc: Scene): HTMLElement {
   const people = sc.people ?? [];
   const byId = new Map(people.map(p => [p.id, p]));
-  const levels = new Map<string, number>();
-  const level = (p: Person): number => {
-    if (!levels.has(p.id)) levels.set(p.id, Math.max(-1, ...(p.parents ?? []).map(id => level(byId.get(id)!))) + 1);
-    return levels.get(p.id)!;
-  };
-  people.forEach(level);
   return h('div.aa-tree', { tabindex: '0', 'aria-label': say('Family tree', 'Родословная') },
-    ...Array.from({ length: Math.max(-1, ...levels.values()) + 1 }, (_, i) => h('ul.aa-generation', {},
-      ...people.filter(p => level(p) === i).map(p => h('li.aa-person', { 'data-person': p.id },
+    ...familyRows(people).map((row, i) => h('ul.aa-generation', { 'data-generation': i + 1 },
+      ...row.map(p => h('li.aa-person', { 'data-person': p.id },
         p.scene ? h('button.btn', { type: 'button', onclick: () => kit.goTo(p.scene) }, pick(p.name)) : h('b', {}, pick(p.name)),
         p.years ? h('small', {}, pick(p.years)) : null,
         h('p', {}, pick(p.note)),

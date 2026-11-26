@@ -126,6 +126,8 @@ export interface Person {
   years?: Bi;
   note: Bi;
   parents?: string[];
+  /** One-based generation for a person whose parents are not listed. */
+  generation?: number;
   scene?: string;
 }
 
@@ -557,6 +559,8 @@ function validateStoryLists(scene: Scene, scenes: Set<string>): string[] {
     if (person.years !== undefined && !bi(person.years)) errors.push('people: years need en and ru');
     if (person.scene !== undefined && !scenes.has(person.scene)) errors.push('people: unknown scene');
     if (person.parents !== undefined && !Array.isArray(person.parents)) errors.push('people: parents must be a list');
+    if (person.generation !== undefined && (!Number.isInteger(person.generation) || person.generation < 1 || person.generation > 100)) errors.push('people: generation must be an integer from 1 to 100');
+    if (person.generation !== undefined && person.parents?.length) errors.push('people: generation is only allowed without parents');
     for (const id of Array.isArray(person.parents) ? person.parents : []) {
       const parent = people.get(id);
       if (!parent) errors.push('people: unknown parent');
