@@ -54,7 +54,10 @@ const errors: string[] = [];
 const entries: FeatureEntry[] = [];
 let held = 0;
 let art = 0;
-for (const id of index.order ?? []) {
+// Explicit local previews never enter the public index (or SEO pages).
+const preview = (process.env.SANKOFA_PREVIEW_FEATURES ?? '').split(',').filter(Boolean);
+for (const id of new Set([...(index.order ?? []), ...preview])) {
+  const hiddenPreview = preview.includes(id) && !(index.order ?? []).includes(id);
   if (!isFeatureId(id)) {
     errors.push(`index.yaml: ${id} is not a feature id`);
     continue;
@@ -74,7 +77,7 @@ for (const id of index.order ?? []) {
   const sync = new Set((raw?.sync ?? []).filter((s) => (s.sources ?? []).length > 0).map((s) => s.work));
   const artDir = join(dir, id, 'art');
   const artFiles = new Set(existsSync(artDir) ? readdirSync(artDir) : []);
-  const base = { rights, cards, artFiles, ledger };
+  const base = { rights, cards, artFiles: hiddenPreview ? undefined : artFiles, ledger };
   const errs = validateFeature(f, raw ? { ...base, nodes: new Set(raw.nodes.map((n) => n.id)), sourced: sourcedNodes(raw), sync } : base);
   errors.push(...errs.map((e) => `${id}: ${e}`));
   if (errs.length) continue;
@@ -91,6 +94,7 @@ for (const id of index.order ?? []) {
   const used = sceneArtFiles(f);
   if (used.length) mkdirSync(join(artOut, id), { recursive: true });
   for (const file of used) {
+    if (hiddenPreview && !artFiles.has(file)) continue;
     copyFileSync(join(artDir, file), join(artOut, id, file));
     // Keep the source's time: build-media.ts remakes a smaller copy only when the layer changed.
     const st = statSync(join(artDir, file));
@@ -114,7 +118,7 @@ for (const id of index.order ?? []) {
       copyFileSync(join(artDir, seo.image), join(artOut, id, seo.image));
     }
   }
-  entries.push({ id, title: f.title, dek: f.dek, ...(f.reading ? { reading: f.reading } : {}), scenes: f.scenes.length, ...(cover ? { cover } : {}), ...(seo ? { seo } : {}) });
+  if (!hiddenPreview) entries.push({ id, title: f.title, dek: f.dek, ...(f.reading ? { reading: f.reading } : {}), scenes: f.scenes.length, ...(cover ? { cover } : {}), ...(seo ? { seo } : {}) });
 }
 for (const [k, v] of Object.entries(index.ui ?? {})) if (!v || !v.en || !v.ru) errors.push(`index.yaml: ui.${k} needs en and ru`);
 if (errors.length) {
