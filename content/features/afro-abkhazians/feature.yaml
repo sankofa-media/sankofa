@@ -1,0 +1,641 @@
+id: afro-abkhazians
+order: 4
+title:
+  en: "Abkhaz, of course"
+  ru: "«Абхазкой, конечно»"
+dek: {en: "TODO", ru: "TODO"}
+reading: {en: "45–60 minutes · optional music", ru: "45–60 минут · музыка по желанию"}
+cover: kodor
+ui:
+  art-credit: {en: "Generated illustrations", ru: "Иллюстрации созданы нейросетью"}
+scenes:
+  - id: question
+    kind: story
+    name: {en: "question", ru: "question"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: question-plate.webp
+          depth: 6
+          alt: ""
+        - file: question-woman.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: question-visitor.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: kodor
+    kind: map
+    name: {en: "kodor", ru: "kodor"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: kodor-plate.webp
+          depth: 6
+          alt: ""
+        - file: kodor-oxcart.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: kodor-workers.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: versions
+    kind: story
+    name: {en: "versions", ru: "versions"}
+    art:
+      generated: true
+      aspect: "2 / 3"
+      layers:
+        - file: versions-plate.webp
+          depth: 6
+          alt: ""
+        - file: versions-ship.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: amber
+    kind: story
+    name: {en: "amber", ru: "amber"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: amber-plate.webp
+          depth: 6
+          alt: ""
+        - file: amber-arrival.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: sofia
+    kind: story
+    name: {en: "sofia", ru: "sofia"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: sofia-plate.webp
+          depth: 6
+          alt: ""
+        - file: sofia-healer.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: sofia-visitors.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: photo1912
+    kind: photo
+    name: {en: "photo1912", ru: "photo1912"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: photo1912-plate.webp
+          depth: 6
+          alt: ""
+        - file: photo1912-family.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: photo1912-photographer.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: markov
+    kind: story
+    name: {en: "markov", ru: "markov"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: markov-plate.webp
+          depth: 6
+          alt: ""
+        - file: markov-rider.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: markov-villagers.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: dniester
+    kind: story
+    name: {en: "dniester", ru: "dniester"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: dniester-plate.webp
+          depth: 6
+          alt: ""
+        - file: dniester-riders.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: shaaban
+    kind: story
+    name: {en: "shaaban", ru: "shaaban"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: shaaban-plate.webp
+          depth: 6
+          alt: ""
+        - file: shaaban-elder.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: shaaban-girl.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: guests
+    kind: story
+    name: {en: "guests", ru: "guests"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: guests-plate.webp
+          depth: 6
+          alt: ""
+        - file: guests-visitors.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: guests-children.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: tobacco
+    kind: story
+    name: {en: "tobacco", ru: "tobacco"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: tobacco-plate.webp
+          depth: 6
+          alt: ""
+        - file: tobacco-shirin.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: tobacco-stringers.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: music
+    kind: story
+    name: {en: "music", ru: "music"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: music-plate.webp
+          depth: 6
+          alt: ""
+        - file: music-player.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: music-listeners.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: feast
+    kind: music
+    name: {en: "feast", ru: "feast"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: feast-plate.webp
+          depth: 6
+          alt: ""
+        - file: feast-table-guests.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: feast-singers.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: tbilisi
+    kind: story
+    name: {en: "tbilisi", ru: "tbilisi"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: tbilisi-plate.webp
+          depth: 6
+          alt: ""
+        - file: tbilisi-student.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: letter
+    kind: story
+    name: {en: "letter", ru: "letter"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: letter-plate.webp
+          depth: 6
+          alt: ""
+        - file: letter-semyon.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: letter-nutsa.webp
+          depth: 22
+          role: figure
+          alt: ""
+        - file: letter-envelope.webp
+          depth: 30
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: bus
+    kind: story
+    name: {en: "bus", ru: "bus"}
+    art:
+      generated: true
+      aspect: "2 / 3"
+      layers:
+        - file: bus-plate.webp
+          depth: 6
+          alt: ""
+        - file: bus-bus.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: zana
+    kind: story
+    name: {en: "zana", ru: "zana"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: zana-plate.webp
+          depth: 6
+          alt: ""
+        - file: zana-zana.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: war
+    kind: story
+    name: {en: "war", ru: "war"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: war-plate.webp
+          depth: 6
+          alt: ""
+        - file: war-mothers.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: war-doctor.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: caucasian
+    kind: story
+    name: {en: "caucasian", ru: "caucasian"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: caucasian-plate.webp
+          depth: 6
+          alt: ""
+        - file: caucasian-camera.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: caucasian-driver.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: grandchildren
+    kind: story
+    name: {en: "grandchildren", ru: "grandchildren"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: grandchildren-plate.webp
+          depth: 6
+          alt: ""
+        - file: grandchildren-diana.webp
+          depth: 14
+          role: figure
+          alt: ""
+        - file: grandchildren-child.webp
+          depth: 22
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: family
+    kind: tree
+    name: {en: "family", ru: "family"}
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+  - id: final
+    kind: final
+    name: {en: "final", ru: "final"}
+    art:
+      generated: true
+      aspect: "3 / 2"
+      layers:
+        - file: final-plate.webp
+          depth: 6
+          alt: ""
+        - file: final-generations.webp
+          depth: 14
+          role: figure
+          alt: ""
+    blocks:
+      - id: title
+        role: title
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+      - id: text-0
+        role: text
+        draft: true
+        en: "TODO"
+        ru: "TODO"
+
+art:
+  - id: adzyubzha
+    kind: photo
+    file: features/afro-abkhazians/afro-abkhazians-adzyubzha.jpg
+    rights: features/afro-abkhazians/afro-abkhazians-adzyubzha.jpg
+    alt:
+      en: Family group, Adzyubzha.
+      ru: Семейная группа, Адзюбжа.
+    caption:
+      en: Family group, Adzyubzha.
+      ru: Семейная группа, Адзюбжа.
+    credit:
+      en: REM 3338-7 · Wikimedia Commons · Public domain
+      ru: РЭМ 3338-7 · Wikimedia Commons · Общественное достояние
+    source: https://commons.wikimedia.org/wiki/File:Afro-Abkhazians.jpg
+  - id: sukhum
+    kind: photo
+    file: features/afro-abkhazians/afro-abkhazians-sukhum.jpg
+    rights: features/afro-abkhazians/afro-abkhazians-sukhum.jpg
+    alt:
+      en: Sukhum. Photograph by Sergei Prokudin-Gorsky.
+      ru: Сухум. Фотография Сергея Прокудина-Горского.
+    caption:
+      en: Sukhum. Photograph by Sergei Prokudin-Gorsky.
+      ru: Сухум. Фотография Сергея Прокудина-Горского.
+    credit:
+      en: Library of Congress · LCCN 2018679763 · Public domain. Regional context.
+      ru: Библиотека Конгресса · LCCN 2018679763 · Общественное достояние. Контекст региона.
+    source: https://www.loc.gov/item/2018679763/
+
