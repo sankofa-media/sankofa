@@ -1,0 +1,31 @@
+.afro-abkhazians .aa-painting { background: #d8d1bd; border: 1px solid #867f6b; }
+.afro-abkhazians .ft-block { box-shadow: none; border-radius: 0; }
+.afro-abkhazians .aa-photo { margin: 0; }
+.afro-abkhazians .aa-photo img { display: block; width: auto; max-width: 100%; height: auto; margin: auto; }
+.aa-map-canvas { position: relative; width: 100%; aspect-ratio: 1; background: #e7dfca; color: #241f18; }
+.aa-map-drawing { width: 100%; height: 100%; font-size: 4px; }
+.aa-pin { position: absolute; transform: translate(-50%, -50%); min-height: 44px; border-radius: 1rem; cursor: pointer; }
+.aa-map-note { min-height: 3em; }
+.aa-tree { overflow-x: auto; max-width: 100%; }
+.aa-generation { display: flex; gap: 1rem; list-style: none; padding: 1rem 0; }
+.aa-person { flex: 0 0 13rem; border: 1px solid currentColor; padding: 1rem; }
+.aa-person small { display: block; }
+.afro-abkhazians .ft-k-tree .ft-stage { display: none; }
+.afro-abkhazians .ft-k-tree .ft-flow { padding-top: 3rem; }
+.aa-tracks { display: grid; gap: .7rem; }
+.aa-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; padding: 1rem; background: var(--ft-paper); color: var(--ft-ink); }
+.aa-dock iframe { width: 100%; border: 0; }
+.afro-abkhazians [hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .afro-abkhazians .ft-stage { height: calc(100svh - var(--nav-h)); max-height: none; z-index: 0; place-items: center; }
+  .afro-abkhazians .ft-stage + .ft-flow { padding-top: 100svh; }
+  .afro-abkhazians .ft-k-tree .ft-flow { padding-top: 3rem; }
+  .afro-abkhazians .ft-stage::after { display: none; }
+  .afro-abkhazians .ft-stage > .ft-art { width: 100%; max-height: calc(100svh - var(--nav-h) - 24px); }
+  .afro-abkhazians .ft-flow { position: relative; z-index: 1; }
+}
+/* Paintings are present from the start; only parallax and breathing move. */
+.afro-abkhazians .ft-art .al { mask-image: none; transition: none; }
+
+.afro-abkhazians.aa-calm .al { animation: none; transform: none !important; }
+.afro-abkhazians.aa-calm .ft-block { opacity: 1; transform: none; transition: none; }
