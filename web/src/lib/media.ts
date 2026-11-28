@@ -37,6 +37,11 @@ export async function loadMediaManifest(): Promise<void> {
   }
 }
 
+/** The width / height of a picture, when the build measured it. */
+export function ratioOf(file: string): number | undefined {
+  return ratios[file];
+}
+
 /** For tests. */
 export function setVariants(v: Record<string, number[]>, s: Record<string, number> = {}, w: string[] = [], c: Record<string, string> = {}): void {
   variants = v;

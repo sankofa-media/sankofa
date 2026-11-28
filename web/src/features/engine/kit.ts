@@ -6,7 +6,7 @@
 import { richText } from '../../app';
 import { h } from '../../lib/dom';
 import { plain } from '../../lib/links';
-import { fitSrc } from '../../lib/media';
+import { fitSrc, ratioOf } from '../../lib/media';
 import { pick } from '../../lib/i18n';
 import type { Recording } from '../../lib/listen';
 import { audioContext } from '../../lib/sound';
@@ -333,10 +333,12 @@ export class Kit {
   }
 
   /** A real photo from the feature's art list (cleared by the build), or null. */
-  photo(id: unknown): { src: string; alt: string; credit: string; caption?: string; source?: string; license?: string } | null {
+  photo(id: unknown): { src: string; alt: string; credit: string; caption?: string; source?: string; license?: string; style?: string } | null {
     const a = this.ctx.data.art.find((x) => x.id === id);
     if (!a || a.kind !== 'photo' || !a.alt || !a.credit) return null;
-    return { src: fitSrc(this.ctx.app, a.file), alt: pick(a.alt), credit: pick(a.credit), ...(a.caption ? { caption: pick(a.caption) } : {}), ...(a.source ? { source: a.source } : {}), ...(a.license_url ? { license: a.license_url } : {}) };
+    // The photo's shape, reserved before it loads, so the scenes below do not jump.
+    const ratio = ratioOf(a.file);
+    return { src: fitSrc(this.ctx.app, a.file), ...(ratio ? { style: `aspect-ratio:${ratio}` } : {}), alt: pick(a.alt), credit: pick(a.credit), ...(a.caption ? { caption: pick(a.caption) } : {}), ...(a.source ? { source: a.source } : {}), ...(a.license_url ? { license: a.license_url } : {}) };
   }
 
   /** Play a node in the museum's docked player (call from a click). */
