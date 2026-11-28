@@ -96,7 +96,7 @@ export function mount(ctx: FeatureContext): FeatureInstance {
     return h(
       `figure.an-photo.${cls}`,
       { 'data-photo': id, ...attrs },
-      h('img', { 'data-src': p.src, alt: p.alt, decoding: 'async', draggable: 'false' }),
+      h('img', { 'data-src': p.src, style: p.style, alt: p.alt, decoding: 'async', draggable: 'false' }),
       h('figcaption.an-photo-credit', {}, p.caption ? h('span.an-photo-caption', {}, p.caption) : null, h('span', {}, p.credit, a.source ? [' · ', link(a.source, 'Wikimedia Commons')] : null, a.license_url ? [' · ', link(a.license_url, pick({ en: 'licence', ru: 'лицензия' }))] : null)),
     );
   };

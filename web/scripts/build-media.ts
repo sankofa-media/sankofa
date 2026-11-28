@@ -95,6 +95,31 @@ function height(file: string): number | undefined {
   return undefined;
 }
 
+/**
+ * Width and height from the file's own header (PNG IHDR or a JPEG SOF
+ * marker), so the shapes are known even without sips or vips.
+ */
+function headerSize(buf: Buffer): { w: number; h: number } | undefined {
+  if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47 && buf.toString('latin1', 12, 16) === 'IHDR') {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let at = 2;
+    while (at + 9 < buf.length) {
+      if (buf[at] !== 0xff) return undefined;
+      const marker = buf[at + 1];
+      if (marker === 0xff) { at++; continue; }
+      const len = buf.readUInt16BE(at + 2);
+      // SOF0..SOF15, except DHT (C4), JPG (C8) and DAC (CC).
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { h: buf.readUInt16BE(at + 5), w: buf.readUInt16BE(at + 7) };
+      }
+      at += 2 + len;
+    }
+  }
+  return undefined;
+}
+
 function resize(src: string, dst: string, w: number): void {
   // sips now and then fails a file it handles fine a moment later (exit 13
   // somewhere in a long run of a thousand pictures): try it again before giving up.
@@ -211,6 +236,14 @@ if (tool && webp && existsSync(featuresDir)) {
       }
     }
   }
+}
+// The shape of every picture, with or without an image tool: pages reserve
+// the space before a picture loads, so nothing below it jumps.
+for (const f of readdirSync(dir)) {
+  const src = join(dir, f);
+  if (ratios[f] || !/\.(jpe?g|png)$/i.test(f) || !statSync(src).isFile()) continue;
+  const size = headerSize(readFileSync(src));
+  if (size && size.h) ratios[f] = Math.round((size.w / size.h) * 1000) / 1000;
 }
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify({ widths: WIDTHS, files, sizes, ratios, colours, webp: webps }));

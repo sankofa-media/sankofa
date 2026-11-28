@@ -124,7 +124,7 @@ export function mount(ctx: FeatureContext): FeatureInstance {
     return h(
       'figure.fc-photo',
       { 'data-photo': id, ...(state ? { 'data-state': state, 'aria-hidden': 'true' } : { 'data-develop-photo': '' }) },
-      h('img', { 'data-src': p.src, alt: p.alt, decoding: 'async', draggable: 'false' }),
+      h('img', { 'data-src': p.src, style: p.style, alt: p.alt, decoding: 'async', draggable: 'false' }),
       h('figcaption.ft-credit.fc-photo-credit', {}, p.credit, a.source ? [' · ', link(a.source, 'Wikimedia Commons')] : null, a.license_url ? [' · ', link(a.license_url, pick({ en: 'licence', ru: 'лицензия' }))] : null),
     );
   };
