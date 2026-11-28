@@ -73,7 +73,7 @@ export function mount(ctx: FeatureContext): FeatureInstance {
   const image = (file: string, cls = '') => h(`img.${cls || 'ng-layer'}`, { 'data-src': kit.artSrc(file), alt: '', decoding: 'async', draggable: 'false' });
   const photo = (id: string) => {
     const p = kit.photo(id);
-    return p ? h('figure.ng-photo', {}, h('img', { 'data-src': p.src, alt: p.alt, decoding: 'async' }), h('figcaption', {}, p.caption ?? '', ' ', link(p.source!, p.credit))) : null;
+    return p ? h('figure.ng-photo', {}, h('img', { 'data-src': p.src, style: p.style, alt: p.alt, decoding: 'async' }), h('figcaption', {}, p.caption ?? '', ' ', link(p.source!, p.credit))) : null;
   };
 
   // The supplied stages are components: ground below fills below contour.
