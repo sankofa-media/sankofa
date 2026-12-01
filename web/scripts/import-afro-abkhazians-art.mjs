@@ -1,4 +1,4 @@
-// Import only layers declared by the story; cwebp preserves transparency.
+// Import only layers declared by the story; lossy WebP keeps transparency and the page light.
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -14,7 +14,7 @@ let copied = 0;
 for (const file of files) {
   const input = join(source, file.replace(/\.webp$/, '.png'));
   if (!existsSync(input)) { console.log(`Pending: ${input}`); continue; }
-  const result = spawnSync('cwebp', ['-quiet', '-lossless', input, '-o', join(target, 'art', file)], { stdio: 'inherit' });
+  const result = spawnSync('cwebp', ['-quiet', '-q', '80', '-alpha_q', '85', '-m', '6', input, '-o', join(target, 'art', file)], { stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
   copied++;
