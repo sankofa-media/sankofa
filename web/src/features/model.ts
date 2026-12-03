@@ -112,7 +112,29 @@ export interface SceneArt {
   claps?: { depth?: number; at: [number, number][] };
 }
 
+export interface Place {
+  id: string;
+  name: Bi;
+  x: number;
+  y: number;
+  note: Bi;
+}
+
+export interface Person {
+  id: string;
+  name: Bi;
+  years?: Bi;
+  note: Bi;
+  parents?: string[];
+  /** One-based generation for a person whose parents are not listed. */
+  generation?: number;
+  scene?: string;
+}
+
 export interface Scene {
+  places?: Place[];
+  people?: Person[];
+  sources?: { label: Bi; url: string }[];
   id: string;
   /** Which mechanic the feature module renders for it (door, minute, river…). */
   kind: string;
@@ -317,6 +339,7 @@ export function validateFeature(f: FeatureSource, ctx: ValidateContext = {}): st
     if (!isFeatureId(s.id)) errs.push(`${at}: id is not a slug`);
     else if (sceneIds.has(s.id)) errs.push(`${at}: duplicate id`);
     sceneIds.add(s.id);
+    errs.push(...validateStoryLists(s, new Set(f.scenes.map(scene => scene.id))).map(e => `${at}: ${e}`));
     if (!s.kind) errs.push(`${at}: no kind`);
     if (s.photo !== undefined && !(f.art ?? []).some((a) => a.id === s.photo && a.kind === 'photo')) errs.push(`${at}: photo ${String(s.photo)} is not a photo in the feature's art list`);
     if (s.art !== undefined) errs.push(...validateSceneArt(s.art, ctx, photos).map((e) => `${at}: ${e}`));
@@ -507,4 +530,48 @@ export function parseClock(s: string | number): number {
 export function formatClock(sec: number): string {
   const s = Math.max(0, Math.round(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Validate editorial map/tree data before it reaches the renderer. */
+function validateStoryLists(scene: Scene, scenes: Set<string>): string[] {
+  const errors: string[] = [];
+  for (const key of ['places', 'people', 'sources'] as const) {
+    if (scene[key] !== undefined && !Array.isArray(scene[key])) errors.push(`${key} must be a list`);
+  }
+  for (const key of ['places', 'people'] as const) {
+    const ids = new Set<string>();
+    for (const item of Array.isArray(scene[key]) ? scene[key] : []) {
+      if (!item || !isFeatureId(item.id) || ids.has(item.id)) errors.push(`${key}: invalid or duplicate id`);
+      if (item) ids.add(item.id);
+      if (!bi(item?.name) || !bi(item?.note)) errors.push(`${key}: name and note need en and ru`);
+    }
+  }
+  for (const place of Array.isArray(scene.places) ? scene.places : []) {
+    if (![place?.x, place?.y].every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)) errors.push('places: coordinates must be 0–100');
+  }
+  const people = new Map((Array.isArray(scene.people) ? scene.people : []).filter(Boolean).map(p => [p.id, p]));
+  const active = new Set<string>();
+  const done = new Set<string>();
+  const visit = (person: Person): void => {
+    if (active.has(person.id)) { errors.push('people: cyclic parents'); return; }
+    if (done.has(person.id)) return;
+    active.add(person.id);
+    if (person.years !== undefined && !bi(person.years)) errors.push('people: years need en and ru');
+    if (person.scene !== undefined && !scenes.has(person.scene)) errors.push('people: unknown scene');
+    if (person.parents !== undefined && !Array.isArray(person.parents)) errors.push('people: parents must be a list');
+    if (person.generation !== undefined && (!Number.isInteger(person.generation) || person.generation < 1 || person.generation > 100)) errors.push('people: generation must be an integer from 1 to 100');
+    if (person.generation !== undefined && person.parents?.length) errors.push('people: generation is only allowed without parents');
+    for (const id of Array.isArray(person.parents) ? person.parents : []) {
+      const parent = people.get(id);
+      if (!parent) errors.push('people: unknown parent');
+      else visit(parent);
+    }
+    active.delete(person.id);
+    done.add(person.id);
+  };
+  people.forEach(visit);
+  for (const source of Array.isArray(scene.sources) ? scene.sources : []) {
+    if (!bi(source?.label) || typeof source?.url !== 'string' || !/^https:\/\/[^\s]+$/.test(source.url)) errors.push('sources: bilingual label and https URL required');
+  }
+  return errors;
 }
