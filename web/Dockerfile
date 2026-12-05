@@ -2,7 +2,7 @@
 # Build from the repository root so the content and the CLI are in context:
 #   docker build -f web/Dockerfile -t sankofa-museum .
 
-FROM --platform=$BUILDPLATFORM golang:1.26.5-alpine AS data
+FROM --platform=$BUILDPLATFORM golang:1.26.11-alpine AS data
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
