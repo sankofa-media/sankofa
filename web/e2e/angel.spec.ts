@@ -70,9 +70,9 @@ test('the list names Angel after Forever Changes, and it opens', async ({ page }
   await mockApi(page, { first: false });
   await page.goto('/#view=features');
   const items = sheet(page).locator('.ft-item-link');
-  await expect(items).toHaveCount(4);
-  expect(await items.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.feature))).toEqual(['sea-lion-girls', 'forever-changes', 'angel', 'afro-abkhazians']);
-  await items.nth(2).click();
+  await expect(items).toHaveCount(5);
+  expect(await items.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.feature))).toEqual(['organized-hate', 'sea-lion-girls', 'forever-changes', 'angel', 'afro-abkhazians']);
+  await items.nth(3).click();
   await expect(feature(page)).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/features/angel/');
 });
