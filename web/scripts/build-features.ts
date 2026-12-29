@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
-import { featureCover, isFeatureId, publishFeature, sceneArtFiles, validateFeature, type Bi, type FeatureEntry, type FeatureSource, type FeaturesIndex } from '../src/features/model.ts';
+import { featureCover, isFeatureId, ownPageEntry, publishFeature, validateOwnPage, type OwnPageSource, sceneArtFiles, validateFeature, type Bi, type FeatureEntry, type FeatureSource, type FeaturesIndex } from '../src/features/model.ts';
 import { compileLineage, sourcedNodes, validateLineage, type RawLineage } from '../src/features/lineage.ts';
 
 const [src, out, media = join(out ?? '', '..', 'media')] = process.argv.slice(2);
@@ -69,6 +69,17 @@ for (const id of new Set([...(index.order ?? []), ...preview])) {
   }
   const f = yaml<FeatureSource>(file);
   if (f.id !== id) errors.push(`${id}/feature.yaml: id is ${f.id}`);
+  if ((f as unknown as OwnPageSource).page === 'own') {
+    const own = f as unknown as OwnPageSource;
+    const dirArt = join(dir, id, 'art');
+    const errs = validateOwnPage(own, new Set(existsSync(dirArt) ? readdirSync(dirArt) : []));
+    errors.push(...errs.map((e) => `${id}: ${e}`));
+    if (errs.length) continue;
+    mkdirSync(join(artOut, id), { recursive: true });
+    copyFileSync(join(dirArt, own.picture), join(artOut, id, own.picture));
+    if (!hiddenPreview) entries.push(ownPageEntry(own));
+    continue;
+  }
   let raw: RawLineage | undefined;
   if (f.lineage) {
     raw = yaml<RawLineage>(join(dir, id, f.lineage));

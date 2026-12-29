@@ -120,7 +120,10 @@ export function llmsFullTxt(input: SeoInput, lang: PageLang): string {
   if (data.features.features.length) out.push(`# ${data.features.ui['list-title']?.[lang] ?? 'Special projects'}`, '');
   for (const e of data.features.features) {
     const f = data.featureData[e.id];
-    if (!f) continue;
+    if (!f) {
+      if (e.own) out.push(`## ${e.title[lang]}`, '', `URL: ${s}${pagePath('feature', lang, e.id)}`, '', md(e.dek[lang]), '');
+      continue;
+    }
     const lenses = new Map((f.lenses ?? []).map((l) => [l.id, l.name[lang]]));
     out.push(`## ${f.title[lang]}`, '', `URL: ${s}${pagePath('feature', lang, f.id)}`, '', md(f.dek[lang]), '');
     for (const sc of f.scenes) {

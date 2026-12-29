@@ -42,6 +42,8 @@ export interface SeoPage {
   body: string;
   /** Pictures on the page, for the image sitemap. */
   images: string[];
+  /** Served outside the museum: listed in the sitemap and the feeds, never written. */
+  external?: boolean;
 }
 
 export interface HomeText {
@@ -593,6 +595,10 @@ export function buildPages(input: SeoInput): SeoPage[] {
     const cardHref = (id: string) => (cardsById.has(id) ? pagePath('card', lang, id) : undefined);
     if (input.features.features.length) out.push(featuresListPage(input, lang));
     for (const e of input.features.features) {
+      if (e.own) {
+        out.push({ ...featurePage(input, e, { id: e.id, title: e.title, dek: e.dek, scenes: [] } as unknown as FeatureData, lang, cardHref), external: true });
+        continue;
+      }
       const f = input.featureData[e.id];
       if (f) out.push(featurePage(input, e, f, lang, cardHref));
     }

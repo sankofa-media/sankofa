@@ -26,3 +26,24 @@ it('builds hidden previews without listing them and removes them on a normal bui
     expect(() => build('')).toThrow(); // Publication still requires real art.
   } finally { rmSync(root, { recursive: true, force: true }); }
 }, 20_000);
+
+it('lists a project whose pages are served elsewhere, and needs its picture', () => {
+  const root = mkdtempSync(join(tmpdir(), 'feature-own-'));
+  try {
+    const src = join(root, 'content');
+    const out = join(root, 'data');
+    mkdirSync(join(src, 'features', 'elsewhere', 'art'), { recursive: true });
+    mkdirSync(out);
+    const bi = { en: 'Title', ru: 'Название' };
+    writeFileSync(join(src, 'features', 'index.yaml'), 'order: [elsewhere]');
+    writeFileSync(join(src, 'features', 'elsewhere', 'feature.yaml'), JSON.stringify({ id: 'elsewhere', page: 'own', title: bi, dek: bi, picture: 'cover.webp' }));
+    const build = () => execFileSync(process.execPath, ['scripts/build-features.ts', src, out], { stdio: 'pipe' });
+    expect(build).toThrow(/picture cover\.webp is not in art/);
+    writeFileSync(join(src, 'features', 'elsewhere', 'art', 'cover.webp'), 'x');
+    build();
+    const [entry] = JSON.parse(readFileSync(join(out, 'features.json'), 'utf8')).features;
+    expect(entry).toMatchObject({ id: 'elsewhere', own: true, title: bi, cover: { layers: [{ file: 'cover.webp' }] } });
+    expect(existsSync(join(root, 'media/features/elsewhere/cover.webp'))).toBe(true);
+    expect(existsSync(join(out, 'features/elsewhere.json'))).toBe(false);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+}, 20_000);
