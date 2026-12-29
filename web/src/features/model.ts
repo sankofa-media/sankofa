@@ -215,6 +215,29 @@ export interface FeatureEntry {
   /** The cover in the list: a scene's layers, back to front, without the ones of a later state. */
   cover?: Cover;
   seo?: FeatureSeo;
+  /** Its pages are built and served outside the museum, which only links to them. */
+  own?: boolean;
+}
+
+/** content/features/<id>/feature.yaml of a project whose pages live outside the museum (`page: own`). */
+export interface OwnPageSource {
+  id: string;
+  page: 'own';
+  title: Bi;
+  dek: Bi;
+  /** A file in art/ for the list and the link preview, 3 / 2. */
+  picture: string;
+}
+
+export function validateOwnPage(f: OwnPageSource, artFiles: ReadonlySet<string>): string[] {
+  const errs: string[] = [];
+  for (const k of ['title', 'dek'] as const) if (!f[k]?.en?.trim() || !f[k]?.ru?.trim()) errs.push(`${k} needs en and ru`);
+  if (!f.picture || !artFiles.has(f.picture)) errs.push(`picture ${f.picture ?? ''} is not in art/`);
+  return errs;
+}
+
+export function ownPageEntry(f: OwnPageSource): FeatureEntry {
+  return { id: f.id, title: f.title, dek: f.dek, scenes: 0, cover: { aspect: '3 / 2', layers: [{ file: f.picture }] }, own: true };
 }
 
 export interface Cover {

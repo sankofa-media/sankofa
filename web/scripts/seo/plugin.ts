@@ -168,7 +168,7 @@ export async function buildSeo(dist: string, repo: string, site = DEFAULT_SITE, 
   }
   social.push(...pageSocial);
   const noscript = Object.fromEntries(LANGS.map((l) => [l, noscriptHtml(sitemapLinks(pages, l), l)]));
-  for (const p of pages) write(join(dist, p.path, 'index.html'), renderPage(template, site, p, noscript[p.lang]));
+  for (const p of pages) if (!p.external) write(join(dist, p.path, 'index.html'), renderPage(template, site, p, noscript[p.lang]));
 
   const files: Record<string, string> = {
     'robots.txt': robotsTxt(site),

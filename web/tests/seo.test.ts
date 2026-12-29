@@ -296,3 +296,16 @@ describe('localized social pictures', () => {
   }
  });
 });
+
+describe('a project with pages of its own', () => {
+  it('is in the sitemap and the feeds in both languages but is never written by the museum', () => {
+    const base = input();
+    const own = { id: 'elsewhere', title: { en: 'Elsewhere', ru: 'Рядом' }, dek: { en: 'A story.', ru: 'История.' }, scenes: 0, own: true };
+    const pages = buildPages({ ...base, features: { ...base.features, features: [...base.features.features, own] } });
+    const mine = pages.filter((p) => p.id === 'elsewhere');
+    expect(mine.map((p) => p.path).sort()).toEqual(['/features/elsewhere/', '/ru/features/elsewhere/']);
+    expect(mine.every((p) => p.external)).toBe(true);
+    expect(pages.filter((p) => p.id !== 'elsewhere').some((p) => p.external)).toBe(false);
+    expect(JSON.stringify(sitemaps(SITE, pages))).toContain('/ru/features/elsewhere/');
+  });
+});
