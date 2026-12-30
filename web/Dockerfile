@@ -22,11 +22,19 @@ RUN cd web && npm ci --no-audit --no-fund
 COPY --from=data /out/sankofa /usr/local/bin/sankofa
 COPY content ./content
 COPY web ./web
+# EDITION=open is the museum that anybody may pass on, without the media that it
+# only quotes (web/open.yaml), and without the owner's proof to search engines.
+ARG EDITION=full
+RUN if [ "$EDITION" = open ]; then \
+      node web/scripts/open-content.ts content /tmp/content && rm -rf content && mv /tmp/content content && \
+      sed -i '/Yandex Webmaster/d; /yandex-verification/d' web/index.html && rm -f web/public/6d4d3af6e357c88a85d58274b318655a.txt; \
+    fi
 ENV SANKOFA_BIN=/usr/local/bin/sankofa
 ARG SITE_URL=https://sankofa.black
 ENV SITE_URL=$SITE_URL
 WORKDIR /src/web
 RUN sh scripts/build-data.sh && npx vite build
+RUN if [ "$EDITION" = open ]; then node scripts/open-content.ts --check ../content dist; fi
 
 FROM nginxinc/nginx-unprivileged:1.29-alpine AS museum
 LABEL org.opencontainers.image.source="https://github.com/sankofa-media/sankofa" \

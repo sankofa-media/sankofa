@@ -178,6 +178,8 @@ export function mount(ctx: FeatureContext): FeatureInstance {
         return el;
       }
       case 'strata': {
+        // The open edition has no tracks of its own (web/open.yaml): the recording plays, whole.
+        if (sc.silent) return scene(sc, picture(sc)?.el ?? null, { after: [playButton(ANGEL, pick({ en: 'Massive Attack, “Angel”', ru: 'Massive Attack, «Angel»' })), flowPhoto(sc)], screens: 1.4 });
         const clean = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         clean.setAttribute('class', 'an-clean');
         clean.setAttribute('viewBox', '0 0 100 10');

@@ -1,0 +1,28 @@
+# What may go into the open edition of the museum, the image that anybody may
+# run and pass on (docker build --build-arg EDITION=open). scripts/open-content.ts
+# reads this. The museum at sankofa.black is built without it.
+#
+# A media file is in when its licence, as the ledger, the card or the chapter
+# records it, begins with one of these. Everything else is left out: a licence
+# that is not here, and above all a quotation, which is an answer to who may
+# show a work in a review and not to who may hand it on.
+licences:
+  - Public domain
+  - CC0
+  - CC BY
+  - No known restrictions
+# "CC BY" also begins the licences that forbid commercial use or changes.
+never: ['\bNC\b', '\bND\b', quot, fair use]
+
+# Files whose licence is not in the ledger.
+files:
+  udler.jpg: The owner's photograph on the dedication, added by the owner.
+
+# What the scenes do without the files that are left out. A photograph of a
+# feature goes away with its file; these scenes also need something else.
+scenes:
+  angel:
+    # Its four tracks are taken from the recording. The recording itself plays instead.
+    strata: {silent: true}
+    # The sleeve has a stag beetle on it; this plate of beetles is from 1884.
+    beetle: {photo: beetle-plate}
