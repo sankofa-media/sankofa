@@ -31,7 +31,7 @@ The videos and some recordings come from YouTube, Apple Music and the Library of
 - Cozystack 1.7.0 or later, the first release whose `cozypkg` can connect a repository.
 - For connecting it, administrator access to the Cozystack cluster, and the command `flux`, which `cozypkg` calls. The [Flux documentation](https://fluxcd.io/flux/installation/#install-the-flux-cli) says how to install it. For ordering, access to a tenant.
 - For Griot, a cluster made by Cozystack's Kubernetes application in the same tenant, with a storage class. Griot requests 0.1 CPU and 256 MiB of memory in that cluster, uses up to 1 GiB, and takes a volume of 10 GiB.
-- For the museum, 0.2 CPU and 128 MiB in the tenant's quota, and a DNS name if you want to publish it. Its image takes 600 MB of disk on a node.
+- For the museum, 0.2 CPU and 128 MiB in the tenant's quota, and a DNS name if you want to publish it. Its image is a download of 460 MB, and takes about 1 GB of disk on a node.
 - For the handbook, 0.1 CPU and 64 MiB in the tenant's quota.
 
 ### Get cozypkg

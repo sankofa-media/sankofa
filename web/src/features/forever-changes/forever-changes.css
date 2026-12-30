@@ -1169,7 +1169,7 @@ body.fc-lee-on {
   }
 }
 @media (max-width: 720px) {
-  .fc [data-scene='warning'] .ft-stage {
+  .fc [data-scene='warning']:not(.fc-no-cover) .ft-stage {
     display: none;
   }
   .fc-cover-flow {
