@@ -12,6 +12,9 @@ independent authoritative sources each.
 
 Русская версия: [README.ru.md](README.ru.md).
 
+To install it in Cozystack or in any Kubernetes cluster, read
+[INSTALL.md](INSTALL.md).
+
 ## What it does for a cluster
 
 | Feature | What it gives you | Inspired by |
@@ -133,8 +136,8 @@ The image workflow publishes `ghcr.io/sankofa-media/sankofa/{griot,sankofa,angel
 for `linux/amd64` and `linux/arm64`. Main builds receive `latest` and
 `sha-<short>` tags; a `v1.2.3` Git tag produces `1.2.3` and a SHA tag.
 Use a release tag or digest for reproducible installations. The Griot chart
-uses the same registry with `latest` by default; override `image.tag` or
-`image.digest` to pin it. The CLI image runs `sankofa` as its entrypoint.
+uses the same registry with a pinned digest; for another image, set
+`image.digest`, or `image.tag` with an empty `image.digest`. The CLI image runs `sankofa` as its entrypoint.
 Angel includes static ffmpeg and stores its data in `/var/lib/angel`; mount a
 writable volume there. Feedback needs no model key. Public words and voice
 features retain their separate moderation and transcription configuration.

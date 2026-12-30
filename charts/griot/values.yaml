@@ -1,8 +1,9 @@
 image:
   # Published for linux/amd64 and linux/arm64 by .github/workflows/images.yml.
   repository: ghcr.io/sankofa-media/sankofa/griot
-  tag: "latest"  # main; use a release version or sha-<short> to pin
-  digest: ""     # sha256:...; wins over tag
+  # The tag names the commit; the digest wins over it. Move both together.
+  tag: "sha-41a676c"
+  digest: "sha256:6776ed7879e793d9625b72fcd9f7c1a4c92c9ba12281d106e711f4e91f85e3c8"
   pullPolicy: IfNotPresent
 
 # With store.type=sqlite exactly one replica is allowed: SQLite has one writer
