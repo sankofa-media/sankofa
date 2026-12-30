@@ -1,0 +1,24 @@
+name: catalog
+
+# The checks of the Cozystack catalog, on every change that can break them.
+on:
+  pull_request:
+    paths: [marketplace/**, charts/**, docs/griot.md, README.md, INSTALL.md, .github/workflows/catalog.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: make -C marketplace check
+      - name: Cozystack's validator
+        run: |
+          marketplace/tools/cozypkg.sh "${RUNNER_TEMP}/bin"
+          make -C marketplace stage validate COZYPKG="${RUNNER_TEMP}/bin/cozypkg" STAGE="${RUNNER_TEMP}/catalog"

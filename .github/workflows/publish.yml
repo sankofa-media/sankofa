@@ -1,0 +1,89 @@
+name: publish
+
+# Publishes everything INSTALL.md needs, signed: the Cozystack catalog as an
+# OCI artifact, and the charts for other clusters.
+#
+#   git tag catalog-v0.1.0 && git push origin catalog-v0.1.0
+#   gh workflow run publish.yml --ref main -f version=v0.1.0
+#
+# It builds no image: images.yml has published the one of Griot, and the chart
+# names it by digest. A tag v* starts images.yml, so these begin with
+# "catalog-".
+#
+# It is started from main and takes the tree from the tag. A keyless signature
+# names the workflow and the ref it ran from; started from tags, every version
+# would have another identity, and index/sankofa.yaml can name only one.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of the catalog (vX.Y.Z); the tag catalog-vX.Y.Z must exist
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+env:
+  CATALOG: ghcr.io/sankofa-media/sankofa/catalog
+  CHARTS: ghcr.io/sankofa-media/sankofa/charts
+  IDENTITY: https://github.com/sankofa-media/sankofa/.github/workflows/publish.yml@refs/heads/main
+  ISSUER: https://token.actions.githubusercontent.com
+  VERSION: ${{ inputs.version }}
+
+# Actions are pinned by commit; the comment names the release.
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/catalog-${{ inputs.version }}
+      - name: The version is the one in the index entry
+        run: |
+          grep -qx "version: ${VERSION}" marketplace/index/sankofa.yaml
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: fluxcd/flux2/action@efb8df68d7ecc2ad693d86f8472d27f6b65236ac # v2.10.2
+      - name: Checks
+        run: make -C marketplace check
+      - name: Order the applications in a cluster and use them
+        run: |
+          go build -o "${RUNNER_TEMP}/sankofa" ./cmd/sankofa
+          kind create cluster --name sankofa
+          SANKOFA="${RUNNER_TEMP}/sankofa" marketplace/tests/e2e.sh sankofa
+          kind delete cluster --name sankofa
+      - name: The copy to publish
+        run: |
+          marketplace/tools/stage.sh "${RUNNER_TEMP}/catalog"
+          marketplace/tools/cozypkg.sh "${RUNNER_TEMP}/bin"
+          "${RUNNER_TEMP}/bin/cozypkg" validate "${RUNNER_TEMP}/catalog"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Publish and sign the catalog
+        run: |
+          "${RUNNER_TEMP}/bin/cozypkg" push "oci://${CATALOG}:${VERSION}" --path "${RUNNER_TEMP}/catalog" \
+            --source https://github.com/sankofa-media/sankofa --revision "catalog-${VERSION}@sha1:$(git rev-parse HEAD)"
+          # cosign resolves the tag and signs the digest behind it.
+          cosign sign --yes "${CATALOG}:${VERSION}"
+          cosign verify --certificate-identity "${IDENTITY}" --certificate-oidc-issuer "${ISSUER}" "${CATALOG}:${VERSION}"
+      # helm reads the login that docker/login-action left.
+      - name: Publish and sign the charts for other clusters
+        run: |
+          marketplace/tools/push-charts.sh "${RUNNER_TEMP}/catalog" "oci://${CHARTS}" | while read -r chart; do
+            cosign sign --yes "${chart}"
+            cosign verify --certificate-identity "${IDENTITY}" --certificate-oidc-issuer "${ISSUER}" "${chart}"
+          done

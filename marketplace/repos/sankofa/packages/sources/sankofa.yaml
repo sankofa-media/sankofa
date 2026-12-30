@@ -1,0 +1,38 @@
+# The catalog of Sankofa. The unit of installation is this repository: one OCI
+# artifact, whose tag is its version.
+#
+# There is one variant. An artifact is called <source>-<variant>-<component>,
+# and the references in the ApplicationDefinitions and in the sankofa-griot
+# chart are made of these names.
+apiVersion: cozystack.io/v1alpha1
+kind: PackageSource
+metadata:
+  name: sankofa.apps
+spec:
+  sourceRef:
+    kind: OCIRepository
+    name: sankofa
+    namespace: cozy-system
+    path: /
+  variants:
+    - name: default
+      dependsOn:
+        # Has the CRD of the ApplicationDefinitions in sankofa-rd.
+        - cozystack.cozystack-engine
+      components:
+        # Without an install block a component is published and not installed:
+        # tenants order the applications from the catalog.
+        - name: sankofa-griot
+          path: apps/sankofa-griot
+        - name: sankofa-handbook
+          path: apps/sankofa-handbook
+        # The chart that the sankofa-griot application installs into a tenant
+        # Kubernetes cluster: charts/griot of the repository.
+        - name: sankofa-griot-cluster
+          path: system/sankofa-griot-cluster
+        # The catalog entries themselves are installed once.
+        - name: sankofa-rd
+          path: system/sankofa-rd
+          install:
+            namespace: cozy-system
+            releaseName: sankofa-rd

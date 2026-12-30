@@ -1,0 +1,56 @@
+{{- if not .Values.cluster }}
+{{- fail "sankofa-griot: set cluster to the name of a Kubernetes cluster in this tenant" }}
+{{- end }}
+{{- $target := printf "kubernetes-%s" .Values.cluster }}
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: {{ .Release.Name }}-cluster
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.Version | replace "+" "_" | quote }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    # The controllers for the releases of tenants take it, as for Cozystack's own.
+    sharding.fluxcd.io/key: tenants
+    {{- /* A Kubernetes application that is being deleted suspends and deletes
+         the releases with this label first, so this one does not wait for an
+         API server that is gone. */}}
+    cozystack.io/target-cluster-name: {{ $target }}
+spec:
+  interval: 5m
+  timeout: 10m
+  # Every order has a release and a namespace of its own. A cluster has room
+  # for one memory, because it registers an API. Without disableTakeOwnership
+  # Flux would hand that API over to a second order, and the first one would
+  # lose its readers.
+  releaseName: {{ .Release.Name }}
+  targetNamespace: {{ .Release.Name }}
+  storageNamespace: {{ .Release.Name }}
+  kubeConfig:
+    secretRef:
+      name: {{ $target }}-admin-kubeconfig
+      key: super-admin.svc
+  chartRef:
+    kind: ExternalArtifact
+    name: {{ .Values.artifactPrefix }}-sankofa-griot-cluster
+    namespace: {{ .Values.artifactNamespace }}
+  install:
+    createNamespace: true
+    disableTakeOwnership: true
+    remediation:
+      retries: -1
+  upgrade:
+    disableTakeOwnership: true
+    remediation:
+      retries: -1
+  values:
+    store:
+      sqlite:
+        size: {{ .Values.size }}
+        storageClass: {{ .Values.storageClass | quote }}
+    retention:
+      maxAge: {{ .Values.maxAge | quote }}
+      tombstoneTTL: {{ .Values.tombstoneTTL | quote }}
+    scope:
+      excludeNamespaces: {{ .Values.excludeNamespaces | toJson }}

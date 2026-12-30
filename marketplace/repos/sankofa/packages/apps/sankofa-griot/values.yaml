@@ -1,0 +1,25 @@
+## @param {string} cluster - Name of the tenant Kubernetes cluster in this
+## namespace, as it is called in the dashboard. Required.
+cluster: ""
+
+## @param {string} size=10Gi - Size of the volume with the memory, in that cluster.
+size: 10Gi
+
+## @param {string} [storageClass] - Storage class in that cluster. Empty: its default one.
+storageClass: ""
+
+## @param {string} maxAge=720h - Forget changes older than this. The latest
+## state of every object stays. 0 keeps all.
+maxAge: 720h
+
+## @param {string} tombstoneTTL=2160h - Forget deleted objects entirely after this. 0 means never.
+tombstoneTTL: 2160h
+
+## @param {[]string} excludeNamespaces - Namespaces to leave out of the memory.
+excludeNamespaces: []
+
+## @param {string} artifactPrefix - Start of the names of this catalog's artifacts.
+artifactPrefix: sankofa-apps-default
+
+## @param {string} artifactNamespace=cozy-system - Namespace of the artifacts.
+artifactNamespace: cozy-system

@@ -1,0 +1,13 @@
+{
+  "title": "Sankofa",
+  "repository": "https://github.com/sankofa-media/sankofa",
+  "chapters": [
+    {"slug": "index", "title": "What Sankofa is", "source": "README.md", "sections": ["", "What it does for a cluster", "What it gives a person", "The distribution"]},
+    {"slug": "install", "title": "Installing", "source": "INSTALL.md"},
+    {"slug": "griot", "title": "Griot, the memory", "source": "docs/griot.md", "sections": ["", "What it records", "Commands"]},
+    {"slug": "running", "title": "Running Griot", "source": "docs/griot.md", "sections": ["Running it"]},
+    {"slug": "prior-art", "title": "Griot and other tools", "source": "docs/griot.md", "sections": ["Prior art: what to use when"]},
+    {"slug": "measurements", "title": "Measurements", "source": "docs/griot.md", "sections": ["Measurements"]}
+  ],
+  "leftOut": ["README.md#Install as add-ons", "README.md#Run your own museum", "README.md#Owner review mode", "README.md#Content", "README.md#Tests", "README.md#Licence", "README.md#Container images"]
+}
