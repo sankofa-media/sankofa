@@ -23,4 +23,4 @@ resources:
   limits: {cpu: 200m, memory: 128Mi}
 
 ## @param {string} image - Image with the museum. It is built for https://sankofa.example.org.
-image: ghcr.io/sankofa-media/sankofa/museum-open:v0.1.0
+image: ghcr.io/sankofa-media/sankofa/museum-open:v0.1.1

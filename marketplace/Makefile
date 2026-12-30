@@ -7,6 +7,7 @@ STAGE   ?= ../_output/catalog
 check:            ## the catalog's own checks, mistakes included
 	cd handbook && go vet . && go test .
 	python3 tools/check.py
+	python3 tools/check-injection.py --values '{"cluster":"c","model":{"url":"http://m","name":"m"}}' --skip sankofa-handbook repos/*/packages/apps/*/
 	shellcheck tools/*.sh tests/*.sh
 
 stage:            ## the tree that is published, in STAGE
