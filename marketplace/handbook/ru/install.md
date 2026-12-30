@@ -1,1 +1,1 @@
-<!-- TODO ru -->
+../../../INSTALL.ru.md
