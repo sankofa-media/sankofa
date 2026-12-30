@@ -3,7 +3,7 @@ name: catalog
 # The checks of the Cozystack catalog, on every change that can break them.
 on:
   pull_request:
-    paths: [marketplace/**, charts/**, docs/griot.md, README.md, INSTALL.md, .github/workflows/catalog.yml]
+    paths: [marketplace/**, charts/**, docs/griot.md, web/open.yaml, README.md, INSTALL.md, .github/workflows/catalog.yml]
 
 permissions:
   contents: read

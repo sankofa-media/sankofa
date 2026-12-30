@@ -5,6 +5,21 @@ variant: default
 artifactNamespace: cozy-system
 
 apps:
+  # The release prefix is the name of the component. "sankofa-" would do for the
+  # museum, but then its order "griot-demo" and the Griot order "demo" would be
+  # one release.
+  - component: sankofa-museum
+    kind: Sankofa
+    plural: sankofas
+    singular: sankofa
+    dashboard:
+      singular: Sankofa
+      plural: Sankofa
+      category: Art and Culture
+      description: A museum of seven centuries of Black culture, with an atlas, a timeline and long stories, under your own host name
+      tags: [sankofa, museum, culture, history]
+      keysOrder: [["apiVersion"], ["kind"], ["metadata"], ["metadata", "name"], ["spec", "host"], ["spec", "tls"], ["spec", "ingressClassName"], ["spec", "clusterIssuer"], ["spec", "replicas"], ["spec", "resources"], ["spec", "image"]]
+
   - component: sankofa-griot
     makesReleases: true
     kind: SankofaGriot

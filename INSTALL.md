@@ -2,18 +2,27 @@
 
 [What Sankofa is](README.md)
 
-This page is about what Sankofa adds to a Kubernetes cluster.
+Sankofa is a museum, and it also gives a Kubernetes cluster a memory. You can install either without the other.
 
 ## What you will get
 
 | Application | What it gives you | Cozystack | Any Kubernetes | Your own computer |
 |---|---|---|---|---|
-| Sankofa Griot | The memory of a cluster: every object as it was at any moment, deleted ones too, with diffs and restores | yes, in a cluster made by Cozystack's Kubernetes application | yes | with [kind](https://kind.sigs.k8s.io) |
+| Sankofa | The museum: an atlas, a timeline, every card and the long stories, in English and Russian, under your own host name | yes | yes | with [kind](https://kind.sigs.k8s.io) |
+| Sankofa Griot | The memory of a cluster: every object as it was at any moment, deleted ones too, with diffs and restores | yes, in a cluster made by Cozystack's Kubernetes application | yes | with kind |
 | Sankofa Handbook | This documentation as a site | yes | yes | with kind |
 | All add-ons | Griot, and with it Kgotla, Polyrhythm, Credits, and the dictionary of cards and quests in the cluster | no: they change how the API of the cluster answers, so whoever runs the cluster installs them by hand | yes, from the manifests | with kind |
 | `sankofa` | The command that reads all of these | | | Linux and macOS |
 
 [The README](README.md#what-it-does-for-a-cluster) explains the names.
+
+### How your museum differs from sankofa.black
+
+Your museum leaves out six files that sankofa.black shows only as quotations, because the right to quote a work is not a right to pass it on. In the story of "Angel", the scene that takes the song apart into four tracks plays the whole recording from YouTube instead, and a plate of beetles from 1884 stands in for the sleeve of "Mezzanine"; the story of "Forever Changes" opens with a drawing instead of the album cover.
+
+Three things need services that are not installed here: the words and pulses that readers leave at the end of "Angel", the live heartbeat of a cluster in the listening room, for which a recorded one plays, and the feedback form, which points to GitHub. "A History of Organised Hatred" is a site of its own and is not in the list of stories. The pictures that messengers show for a link have the name sankofa.black on them.
+
+The videos and some recordings come from YouTube, Apple Music and the Library of Congress. Everything else is served from your cluster.
 
 ## In Cozystack
 
@@ -22,6 +31,7 @@ This page is about what Sankofa adds to a Kubernetes cluster.
 - Cozystack 1.7.0 or later, the first release whose `cozypkg` can connect a repository.
 - For connecting it, administrator access to the Cozystack cluster, and the command `flux`, which `cozypkg` calls. The [Flux documentation](https://fluxcd.io/flux/installation/#install-the-flux-cli) says how to install it. For ordering, access to a tenant.
 - For Griot, a cluster made by Cozystack's Kubernetes application in the same tenant, with a storage class. Griot requests 0.1 CPU and 256 MiB of memory in that cluster, uses up to 1 GiB, and takes a volume of 10 GiB.
+- For the museum, 0.2 CPU and 128 MiB in the tenant's quota, and a DNS name if you want to publish it. Its image takes 600 MB of disk on a node.
 - For the handbook, 0.1 CPU and 64 MiB in the tenant's quota.
 
 ### Get cozypkg
@@ -67,11 +77,48 @@ EOF
 
 `cozypkg add sankofa.apps` does the same and asks questions in the terminal: first which variant to take, and there is one, so press Enter.
 
-The applications are there when this lists two:
+The applications are there when this lists three:
 
 ```bash
 kubectl get applicationdefinitions | grep sankofa
 ```
+
+### Tenant: order the museum
+
+In the dashboard, open **Art and Culture** in the catalog, choose **Sankofa**, give it a name, and set `host`.
+
+The same as a manifest, for a tenant called `example`:
+
+```yaml
+apiVersion: apps.cozystack.io/v1alpha1
+kind: Sankofa
+metadata:
+  name: demo
+  namespace: tenant-example
+spec:
+  host: museum.example.org
+```
+
+Point the DNS name to the ingress of the tenant. The certificate comes from cert-manager. The address in the pages, in the sitemap and in the feeds is then the one you set.
+
+Without a `host`, the museum has only a Service, and you open it from your computer:
+
+```bash
+kubectl -n tenant-example wait deployment/sankofa-museum-demo --for=condition=Available --timeout=10m
+kubectl -n tenant-example port-forward service/sankofa-museum-demo 8080:80
+```
+
+It is then at http://127.0.0.1:8080.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `host` | empty | Host name of your museum. Empty: only a Service. |
+| `tls` | `true` | Ask cert-manager for a certificate for the host. |
+| `ingressClassName` | the one of the tenant | Ingress class. |
+| `clusterIssuer` | the one of the platform | cert-manager ClusterIssuer. |
+| `replicas` | `1` | From 1 to 10. |
+| `resources` | 10m and 32Mi, up to 200m and 128Mi | Requests and limits. |
+| `image` | the image of this release | [An image of your own](#an-image-of-your-own). |
 
 ### Tenant: order Griot
 
@@ -132,10 +179,11 @@ To update, the administrator runs `cozypkg tap` with the new version.
 A tenant removes an order in the dashboard, or with
 
 ```bash
+kubectl -n tenant-example delete sankofas.apps.cozystack.io demo
 kubectl -n tenant-example delete sankofagriots.apps.cozystack.io demo
 ```
 
-The volume with the memory stays in your Kubernetes cluster, in the namespace `sankofa-griot-demo`, and an order with the same name continues it. If you don't need it any more, delete that namespace. The administrator takes the applications out of the catalog with
+Of the museum, only the Secret with the certificate stays, if you set a `host`. The volume with the memory stays in your Kubernetes cluster, in the namespace `sankofa-griot-demo`, and an order with the same name continues it. If you don't need it any more, delete that namespace. The administrator takes the applications out of the catalog with
 
 ```bash
 cozypkg del sankofa.apps
@@ -147,6 +195,28 @@ Remove the orders first: afterwards nothing manages them any more.
 ## On any Kubernetes
 
 You need Helm 3.8 or later, administrator rights, and for Griot a default storage class.
+
+### The museum
+
+```bash
+helm install museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+  --namespace museum --create-namespace --wait --timeout 10m
+kubectl -n museum port-forward service/museum 8080:80
+```
+
+The museum is then at http://127.0.0.1:8080.
+
+To publish it, you need an ingress controller. This is for one with the class `nginx`, and for cert-manager with a ClusterIssuer called `letsencrypt`:
+
+```bash
+helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+  --namespace museum --wait \
+  --set host=museum.example.org --set ingressClassName=nginx --set clusterIssuer=letsencrypt
+```
+
+Without cert-manager, add `--set tls=false`, and the museum is served over HTTP. The settings are the same as in Cozystack.
+
+`helm uninstall museum --namespace museum` removes it. Only the Secret `museum-tls` with the certificate stays.
 
 ### Griot
 
@@ -187,6 +257,17 @@ kubectl -n sankofa-docs port-forward service/sankofa-handbook 8080:80
 ```
 
 It is then at http://127.0.0.1:8080.
+
+### An image of your own
+
+From a clone of this repository, build the same edition of the museum:
+
+```bash
+docker buildx build -f web/Dockerfile --build-arg EDITION=open \
+  --build-arg SITE_URL=https://sankofa.example.org -t registry.example.org/museum:1 --push .
+```
+
+Keep `https://sankofa.example.org`: the chart replaces this address with yours. Then set `image`. [web/open.yaml](web/open.yaml) says which media the open edition may have, and the build stops at a file that has no licence on record.
 
 ### All add-ons
 
@@ -238,7 +319,7 @@ This deletes the volume with the memory as well.
 On Linux with Docker, take the `sankofa` command out of its image, for amd64 or arm64:
 
 ```bash
-container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa@sha256:a6050bcc1e950c0e28eddd2d8674837865927a8ef7e36c63b350ad7bad48db11)
+container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa:catalog-v0.1.0)
 docker cp "$container:/usr/local/bin/service" sankofa
 docker rm "$container"
 sudo install sankofa /usr/local/bin/
@@ -247,7 +328,7 @@ sudo install sankofa /usr/local/bin/
 On macOS, or without Docker, build it with [Go](https://go.dev/dl/) 1.26.12 or later. This downloads the whole repository, about 200 MB:
 
 ```bash
-go install github.com/sankofa-media/sankofa/cmd/sankofa@41a676c7176f47c1b0d30b80c8355f9a8f6bf887
+go install github.com/sankofa-media/sankofa/cmd/sankofa@catalog-v0.1.0
 ```
 
 The dictionary works without a cluster too, from a clone of this repository: `sankofa --content content/cards dict`.
@@ -255,6 +336,12 @@ The dictionary works without a cluster too, from a clone of this repository: `sa
 With kind, the commands for any Kubernetes work as they are, in a cluster made by `kind create cluster`.
 
 ## When it does not work
+
+**The museum's pod stays in `ContainerCreating` for minutes.** The node is still downloading the image. This shows how far it is:
+
+```bash
+kubectl -n museum describe pod -l app.kubernetes.io/instance=museum
+```
 
 **Griot's pod stays `Pending`.** Its volume has no storage class. The first command shows it, and the second shows what the cluster has:
 

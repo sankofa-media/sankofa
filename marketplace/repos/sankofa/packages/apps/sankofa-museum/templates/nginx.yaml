@@ -1,0 +1,39 @@
+{{- /*
+The pages carry their own address: canonical links, the sitemap, the feeds and
+the link previews. The image is built for sankofa.example.org, and nginx puts
+the real address in its place, so one image serves every installation. The
+server itself, conf.d/default.conf, comes with the image.
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-nginx
+  labels:
+    {{- include "museum.labels" . | nindent 4 }}
+data:
+  nginx.conf: |
+    # One worker: "auto" starts one for each CPU of the node, and the memory
+    # limit is for one.
+    worker_processes 1;
+    pid /tmp/nginx.pid;
+    events { worker_connections 512; }
+    http {
+      include /etc/nginx/mime.types;
+      default_type application/octet-stream;
+      client_body_temp_path /tmp/client;
+      proxy_temp_path /tmp/proxy;
+      fastcgi_temp_path /tmp/fastcgi;
+      uwsgi_temp_path /tmp/uwsgi;
+      scgi_temp_path /tmp/scgi;
+      sendfile on;
+      server_tokens off;
+      {{- if .Values.host }}
+      sub_filter 'https://sankofa.example.org' '{{ if .Values.tls }}https{{ else }}http{{ end }}://{{ .Values.host }}';
+      {{- else }}
+      # No host is set, so the address is the one the reader used.
+      sub_filter 'https://sankofa.example.org' 'http://$http_host';
+      {{- end }}
+      sub_filter_once off;
+      sub_filter_types text/plain application/xml application/atom+xml;
+      include /etc/nginx/conf.d/default.conf;
+    }

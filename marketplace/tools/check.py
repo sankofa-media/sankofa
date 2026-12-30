@@ -171,9 +171,11 @@ def labels(tree: pathlib.Path) -> None:
 
 
 def pods(tree: pathlib.Path) -> None:
-    """Every pod meets the restricted Pod Security Standard and has a pinned image."""
+    """Every pod meets the restricted Pod Security Standard and has an image that stays the same."""
     found = 0
-    for chart in (app(tree, "handbook"), system(tree, "griot-cluster")):
+    # Built by the release itself, which adds the digest.
+    museum = f"ghcr.io/sankofa-media/sankofa/museum-open:{load(MARKET / 'index' / 'sankofa.yaml')['version']}"
+    for chart in (app(tree, "museum"), app(tree, "handbook"), system(tree, "griot-cluster")):
         for d in helm(chart):
             if d["kind"] != "Deployment":
                 continue
@@ -184,8 +186,8 @@ def pods(tree: pathlib.Path) -> None:
             for c in spec["containers"]:
                 ctx = c["securityContext"]
                 need(ctx["allowPrivilegeEscalation"] is False and ctx["capabilities"] == {"drop": ["ALL"]}, f"{chart.name} is not restricted")
-                need("@sha256:" in c["image"], f"{c['image']} is not pinned")
-    need(found == 2, f"expected 2 Deployments, not {found}")
+                need("@sha256:" in c["image"] or c["image"] == museum, f"{c['image']} is not pinned")
+    need(found == 3, f"expected 3 Deployments, not {found}")
 
 
 def pages(tree: pathlib.Path) -> None:
@@ -216,10 +218,12 @@ def install(tree: pathlib.Path) -> None:
     need(charts, "no chart is installed")
     for c in charts:
         need(re.search(rf"--version {re.escape(entry['version'][1:])}(\s|$)", c), f"another version, or none: {c}")
-    commits = set(re.findall(r"sankofa-media/sankofa/([0-9a-f]{40})/|cmd/sankofa@([0-9a-f]{40})", text))
+    commits = set(re.findall(r"sankofa-media/sankofa/([0-9a-f]{40})/", text))
     short = griot["tag"].removeprefix("sha-")
-    need(commits and all((a or b).startswith(short) for a, b in commits), f"a commit is not {short}, the one of the image")
+    need(commits and all(c.startswith(short) for c in commits), f"a commit is not {short}, the one of the image")
     need(griot["digest"] in text, "the image of Griot has another digest than in charts/griot")
+    cli = re.findall(r"(?:cmd/sankofa@|sankofa/sankofa:)([^\s`\"')]+)", text)
+    need(len(cli) == 2 and set(cli) == {f"catalog-{entry['version']}"}, f"the command is {cli}, not catalog-{entry['version']}")
     for bad in ("<version>", ":latest", "releases/latest", "aenix", "workshop"):
         need(bad not in text, f"INSTALL.md contains {bad}")
 
@@ -276,6 +280,8 @@ CHECKS: dict[Callable, list[tuple[str, Callable[[pathlib.Path], object]]]] = {
              ("the same in Griot", sub(lambda t: system(t, "griot-cluster") / "templates" / "_helpers.tpl", ' | replace "+" "_"', ""))],
     pods: [
         ("a pod that may run as root", sub(GRIOT, "runAsNonRoot: true, ", "")),
+        ("a museum of another version", sub(lambda t: app(t, "museum") / "values.yaml", "museum-open:v", "museum-open:v9")),
+        ("the museum that is not for passing on", sub(lambda t: app(t, "museum") / "values.yaml", "/museum-open:", "/museum:")),
         ("an image without a digest", sub(lambda t: app(t, "handbook") / "values.yaml", "@sha256:", "-")),
     ],
     pages: [("a handbook without the installation", lambda t: (app(t, "handbook") / "site" / "install.html").unlink())],
@@ -287,7 +293,8 @@ CHECKS: dict[Callable, list[tuple[str, Callable[[pathlib.Path], object]]]] = {
     install: [
         ("another tag of the catalog", page(f"catalog:{ENTRY['version']}", "catalog:v0.0.1")),
         ("a chart without a version", page(f"--version {ENTRY['version'][1:]}", "")),
-        ("another commit", page("cmd/sankofa@", "cmd/sankofa@" + "0" * 40 + " #")),
+        ("another commit", page("sankofa-media/sankofa/4", "sankofa-media/sankofa/5")),
+        ("another version of the command", page("cmd/sankofa@catalog-", "cmd/sankofa@")),
         ("another image", page("sha256:6", "sha256:7")),
         ("a placeholder", page("tenant-example", "<version>")),
     ],

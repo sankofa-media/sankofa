@@ -22,6 +22,8 @@ spec:
       components:
         # Without an install block a component is published and not installed:
         # tenants order the applications from the catalog.
+        - name: sankofa-museum
+          path: apps/sankofa-museum
         - name: sankofa-griot
           path: apps/sankofa-griot
         - name: sankofa-handbook

@@ -3,13 +3,14 @@
 name: sankofa
 ociRef: oci://ghcr.io/sankofa-media/sankofa/catalog
 version: v0.1.0
-description: The memory of a Kubernetes cluster, with history, diffs and restores that follow RBAC, and its handbook
+description: A museum of Black culture to run under your own host name, and the memory of a Kubernetes cluster, with history and restores
 homepage: https://github.com/sankofa-media/sankofa
 maintainer: sankofa-media
 tags:
   - sankofa
   - kubernetes
   - history
+  - museum
 signing:
   identity: https://github.com/sankofa-media/sankofa/.github/workflows/publish.yml@refs/heads/main
   issuer: https://token.actions.githubusercontent.com

@@ -12,7 +12,7 @@ shift 2
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-for chart in apps/sankofa-handbook system/sankofa-griot-cluster; do
+for chart in apps/sankofa-museum apps/sankofa-handbook system/sankofa-griot-cluster; do
   helm package "$tree/packages/$chart" --destination "$tmp" >/dev/null
 done
 for package in "$tmp"/*.tgz; do
