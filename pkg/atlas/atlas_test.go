@@ -24,7 +24,7 @@ func TestSlug(t *testing.T) {
 
 func TestBase(t *testing.T) {
 	t.Setenv("SANKOFA_MUSEUM_URL", "")
-	if got := (Point{Focus: "blues", Lang: "ru"}).URL(); got != "https://museum.sankofa.workshop.aenix.io/#focus=blues&lang=ru" {
+	if got := (Point{Focus: "blues", Lang: "ru"}).URL(); got != "https://sankofa.black/#focus=blues&lang=ru" {
 		t.Fatalf("unset: %s", got)
 	}
 	if got := (Point{From: 1900, Zoom: 3}).URL(); !strings.HasPrefix(got, DefaultBase+"#") || !strings.HasSuffix(got, "#t=1900&zoom=3") {

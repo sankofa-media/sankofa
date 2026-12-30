@@ -1,0 +1,26 @@
+## @param {string} [host] - Host name of your museum. Empty: only a Service, for a port-forward.
+host: ""
+
+## @param {bool} tls=true - Ask cert-manager for a certificate for the host.
+tls: true
+
+## @param {string} [ingressClassName] - Ingress class. Empty: the one of the tenant.
+ingressClassName: ""
+
+## @param {string} [clusterIssuer] - cert-manager ClusterIssuer. Empty: the one of the platform.
+clusterIssuer: ""
+
+## @param {int} replicas=1 - Number of replicas.
+replicas: 1
+
+## @typedef {struct} Resources - Requests and limits of nginx.
+## @field {object} requests
+## @field {object} limits
+
+## @param {Resources} resources - Requests and limits of nginx.
+resources:
+  requests: {cpu: 10m, memory: 32Mi}
+  limits: {cpu: 200m, memory: 128Mi}
+
+## @param {string} image - Image with the museum. It is built for https://sankofa.example.org.
+image: ghcr.io/sankofa-media/sankofa/museum-open:v0.1.0

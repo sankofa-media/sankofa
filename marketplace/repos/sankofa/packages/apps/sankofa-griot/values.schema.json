@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sankofa-griot",
+  "$comment": "The root is not closed: Cozystack adds _cluster and _namespace to the values of every application, and Helm would reject them.",
+  "type": "object",
+  "required": ["cluster"],
+  "properties": {
+    "cluster": {
+      "type": "string",
+      "description": "Name of the tenant Kubernetes cluster in this namespace, as it is called in the dashboard.",
+      "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+      "maxLength": 40
+    },
+    "size": {
+      "type": "string",
+      "description": "Size of the volume with the memory, in that cluster.",
+      "pattern": "^[1-9][0-9]*(Mi|Gi|Ti)$",
+      "default": "10Gi"
+    },
+    "storageClass": {
+      "type": "string",
+      "description": "Storage class in that cluster. Empty: its default one.",
+      "pattern": "^([a-z0-9]([-a-z0-9.]*[a-z0-9])?)?$",
+      "default": ""
+    },
+    "maxAge": {
+      "type": "string",
+      "description": "Forget changes older than this. The latest state of every object stays. 0 keeps all.",
+      "pattern": "^(0|([0-9]+(s|m|h))+)$",
+      "default": "720h"
+    },
+    "tombstoneTTL": {
+      "type": "string",
+      "description": "Forget deleted objects entirely after this. 0 means never.",
+      "pattern": "^(0|([0-9]+(s|m|h))+)$",
+      "default": "2160h"
+    },
+    "excludeNamespaces": {
+      "type": "array",
+      "description": "Namespaces to leave out of the memory.",
+      "items": {"type": "string", "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"},
+      "default": []
+    },
+    "artifactPrefix": {
+      "type": "string",
+      "description": "Start of the names of this catalog's artifacts.",
+      "minLength": 1,
+      "default": "sankofa-apps-default"
+    },
+    "artifactNamespace": {
+      "type": "string",
+      "description": "Namespace of the artifacts.",
+      "minLength": 1,
+      "default": "cozy-system"
+    }
+  }
+}

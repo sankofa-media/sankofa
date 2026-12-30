@@ -176,7 +176,10 @@ export function mount(ctx: FeatureContext): FeatureInstance {
         const go = h('button.btn.primary.fc-cover-go', { type: 'button' }, h('span.fc-lee-pin-eye', { 'aria-hidden': 'true' }), kit.ui('lee-open'));
         go.addEventListener('click', () => pin.press());
         const offer = h('div.fc-cover-mode', {}, h('p', {}, kit.ui('cover-mode')), go);
-        return scene(sc, pic ?? stageOf(sc), { skip: [said?.id, who?.id].filter((x): x is string => !!x), before: head, after: [quote, offer], screens: 1, long: false });
+        const el = scene(sc, pic ?? stageOf(sc), { skip: [said?.id, who?.id].filter((x): x is string => !!x), before: head, after: [quote, offer], screens: 1, long: false });
+        // Without the cover (the open edition) the drawing stays above the text on a phone too.
+        if (!pic) el.classList.add('fc-no-cover');
+        return el;
       }
       case 'magazine':
       case 'after':

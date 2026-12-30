@@ -1,0 +1,9 @@
+apiVersion: v2
+name: sankofa-museum
+description: Sankofa, a museum of seven centuries of Black culture, served from your own cluster
+icon: /logos/sankofa-museum.svg
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/sankofa-media/sankofa
+sources: [https://github.com/sankofa-media/sankofa]

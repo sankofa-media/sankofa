@@ -3,7 +3,7 @@
 app.kubernetes.io/name: griot
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-helm.sh/chart: griot-{{ .Chart.Version }}
+helm.sh/chart: griot-{{ .Chart.Version | replace "+" "_" }}
 {{- end -}}
 {{- define "griot.selector" -}}
 app.kubernetes.io/name: griot
