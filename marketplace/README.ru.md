@@ -32,6 +32,6 @@ Cozystack — платформа для построения облаков, и 
 ## Релиз
 
 1. Укажите версию в `index/sankofa.yaml` и в `INSTALL.md`. Если изменился Griot, запишите тег и дайджест его нового образа в `charts/griot/values.yaml`, а тот же коммит и дайджест — в `INSTALL.md`. Их сверяет `make check`.
-2. Влейте изменения и отправьте тег: `git tag catalog-v0.1.0 && git push origin catalog-v0.1.0`.
-3. Запустите `gh workflow run publish.yml --ref main -f version=v0.1.0`. Он проверит приложения в кластере, соберёт образы музея и команды `sankofa`, опубликует их вместе с каталогом и чартами и всё подпишет.
+2. Влейте изменения и отправьте тег: `git tag catalog-v0.1.1 && git push origin catalog-v0.1.1`.
+3. Запустите `gh workflow run publish.yml --ref main -f version=v0.1.1`. Он проверит приложения в кластере, соберёт образы музея и команды `sankofa`, опубликует их вместе с каталогом и чартами и всё подпишет.
 4. После первого релиза сделайте новые пакеты публичными: `sankofa/museum-open`, `sankofa/catalog`, `sankofa/charts/griot`, `sankofa/charts/sankofa-museum` и `sankofa/charts/sankofa-handbook`.

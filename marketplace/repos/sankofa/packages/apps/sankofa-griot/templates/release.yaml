@@ -33,8 +33,8 @@ spec:
       key: super-admin.svc
   chartRef:
     kind: ExternalArtifact
-    name: {{ .Values.artifactPrefix }}-sankofa-griot-cluster
-    namespace: {{ .Values.artifactNamespace }}
+    name: {{ printf "%s-sankofa-griot-cluster" .Values.artifactPrefix | quote }}
+    namespace: {{ .Values.artifactNamespace | quote }}
   install:
     createNamespace: true
     disableTakeOwnership: true

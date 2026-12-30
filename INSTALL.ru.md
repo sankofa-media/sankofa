@@ -59,7 +59,7 @@ sudo install cozypkg /usr/local/bin/
 ### Администратору: подключить репозиторий
 
 ```bash
-cozypkg tap oci://ghcr.io/sankofa-media/sankofa/catalog:v0.1.0
+cozypkg tap oci://ghcr.io/sankofa-media/sankofa/catalog:v0.1.1
 ```
 
 Эта команда подключает репозиторий. После неё создайте `Package`, и приложения станут доступны тенантам:
@@ -210,7 +210,7 @@ cozypkg untap sankofa.apps
 ### Музей
 
 ```bash
-helm install museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+helm install museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.1 \
   --namespace museum --create-namespace --wait --timeout 10m
 kubectl -n museum port-forward service/museum 8080:80
 ```
@@ -220,7 +220,7 @@ kubectl -n museum port-forward service/museum 8080:80
 Чтобы его опубликовать, нужен ingress-контроллер. Этот пример рассчитан на контроллер с классом `nginx` и на cert-manager с ClusterIssuer по имени `letsencrypt`:
 
 ```bash
-helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.1 \
   --namespace museum --wait \
   --set host=museum.example.org --set ingressClassName=nginx --set clusterIssuer=letsencrypt
 ```
@@ -232,7 +232,7 @@ helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --
 ### Griot
 
 ```bash
-helm install griot oci://ghcr.io/sankofa-media/sankofa/charts/griot --version 0.1.0 \
+helm install griot oci://ghcr.io/sankofa-media/sankofa/charts/griot --version 0.1.1 \
   --namespace griot --create-namespace --wait
 kubectl wait apiservice v1alpha1.history.sankofa.kuberoot.dev --for=condition=Available --timeout=5m
 ```
@@ -262,7 +262,7 @@ kubectl -n shop get deployment web
 ### Справочник
 
 ```bash
-helm install sankofa-handbook oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-handbook --version 0.1.0 \
+helm install sankofa-handbook oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-handbook --version 0.1.1 \
   --namespace sankofa-docs --create-namespace --wait
 kubectl -n sankofa-docs port-forward service/sankofa-handbook 8080:80
 ```
@@ -330,7 +330,7 @@ kubectl delete -f $base/crds/sankofa.kuberoot.dev_cards.yaml \
 В Linux с Docker достаньте команду `sankofa` из её образа, он есть для amd64 и arm64:
 
 ```bash
-container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa:catalog-v0.1.0)
+container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa:catalog-v0.1.1)
 docker cp "$container:/usr/local/bin/service" sankofa
 docker rm "$container"
 sudo install sankofa /usr/local/bin/
@@ -339,7 +339,7 @@ sudo install sankofa /usr/local/bin/
 В macOS или без Docker соберите её с помощью [Go](https://go.dev/dl/) 1.26.12 или новее. При этом скачивается весь репозиторий, около 200 МБ:
 
 ```bash
-go install github.com/sankofa-media/sankofa/cmd/sankofa@catalog-v0.1.0
+go install github.com/sankofa-media/sankofa/cmd/sankofa@catalog-v0.1.1
 ```
 
 Словарь работает и без кластера, из клона этого репозитория: `sankofa --content content/cards dict`.

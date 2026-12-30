@@ -32,6 +32,6 @@ Cozystack is a platform for building clouds, and its tenants order applications 
 ## Release
 
 1. Set the version in `index/sankofa.yaml` and in `INSTALL.md`. If Griot has changed, set the tag and the digest of its new image in `charts/griot/values.yaml`, and the same commit and digest in `INSTALL.md`. `make check` compares them.
-2. Merge, and push the tag: `git tag catalog-v0.1.0 && git push origin catalog-v0.1.0`.
-3. Run `gh workflow run publish.yml --ref main -f version=v0.1.0`. It tests the applications in a cluster, builds the image of the museum and the one of the `sankofa` command, publishes them with the catalog and the charts, and signs each of them.
+2. Merge, and push the tag: `git tag catalog-v0.1.1 && git push origin catalog-v0.1.1`.
+3. Run `gh workflow run publish.yml --ref main -f version=v0.1.1`. It tests the applications in a cluster, builds the image of the museum and the one of the `sankofa` command, publishes them with the catalog and the charts, and signs each of them.
 4. After the first release, make the new packages public: `sankofa/museum-open`, `sankofa/catalog`, `sankofa/charts/griot`, `sankofa/charts/sankofa-museum` and `sankofa/charts/sankofa-handbook`.

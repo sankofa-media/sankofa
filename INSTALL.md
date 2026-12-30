@@ -59,7 +59,7 @@ sudo install cozypkg /usr/local/bin/
 ### Administrator: connect the repository
 
 ```bash
-cozypkg tap oci://ghcr.io/sankofa-media/sankofa/catalog:v0.1.0
+cozypkg tap oci://ghcr.io/sankofa-media/sankofa/catalog:v0.1.1
 ```
 
 This registers the repository. Then create a `Package`, which offers the applications to the tenants:
@@ -210,7 +210,7 @@ You need Helm 3.8 or later, administrator rights, and for Griot a default storag
 ### The museum
 
 ```bash
-helm install museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+helm install museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.1 \
   --namespace museum --create-namespace --wait --timeout 10m
 kubectl -n museum port-forward service/museum 8080:80
 ```
@@ -220,7 +220,7 @@ The museum is then at http://127.0.0.1:8080.
 To publish it, you need an ingress controller. This is for one with the class `nginx`, and for cert-manager with a ClusterIssuer called `letsencrypt`:
 
 ```bash
-helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.0 \
+helm upgrade museum oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-museum --version 0.1.1 \
   --namespace museum --wait \
   --set host=museum.example.org --set ingressClassName=nginx --set clusterIssuer=letsencrypt
 ```
@@ -232,7 +232,7 @@ Without cert-manager, add `--set tls=false`, and the museum is served over HTTP.
 ### Griot
 
 ```bash
-helm install griot oci://ghcr.io/sankofa-media/sankofa/charts/griot --version 0.1.0 \
+helm install griot oci://ghcr.io/sankofa-media/sankofa/charts/griot --version 0.1.1 \
   --namespace griot --create-namespace --wait
 kubectl wait apiservice v1alpha1.history.sankofa.kuberoot.dev --for=condition=Available --timeout=5m
 ```
@@ -262,7 +262,7 @@ kubectl -n shop get deployment web
 ### The handbook
 
 ```bash
-helm install sankofa-handbook oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-handbook --version 0.1.0 \
+helm install sankofa-handbook oci://ghcr.io/sankofa-media/sankofa/charts/sankofa-handbook --version 0.1.1 \
   --namespace sankofa-docs --create-namespace --wait
 kubectl -n sankofa-docs port-forward service/sankofa-handbook 8080:80
 ```
@@ -330,7 +330,7 @@ This deletes the volume with the memory as well.
 On Linux with Docker, take the `sankofa` command out of its image, for amd64 or arm64:
 
 ```bash
-container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa:catalog-v0.1.0)
+container=$(docker create ghcr.io/sankofa-media/sankofa/sankofa:catalog-v0.1.1)
 docker cp "$container:/usr/local/bin/service" sankofa
 docker rm "$container"
 sudo install sankofa /usr/local/bin/
@@ -339,7 +339,7 @@ sudo install sankofa /usr/local/bin/
 On macOS, or without Docker, build it with [Go](https://go.dev/dl/) 1.26.12 or later. This downloads the whole repository, about 200 MB:
 
 ```bash
-go install github.com/sankofa-media/sankofa/cmd/sankofa@catalog-v0.1.0
+go install github.com/sankofa-media/sankofa/cmd/sankofa@catalog-v0.1.1
 ```
 
 The dictionary works without a cluster too, from a clone of this repository: `sankofa --content content/cards dict`.
